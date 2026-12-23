@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Церковное приложение</title>
+<meta name="claude:search" content="Пробная версия мобильного приложения для церкви на русском языке. Показывает ближайшее собрание со ссылкой, события, объявления, дни рождения с готовым поздравлением и фотоальбомы. Записи можно добавлять, менять и удалять. Синее утреннее небо с белой часовней, вкладки внизу. Church app prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#17508f"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Церковь">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Утро воскресенья: синее небо, персиковый рассвет, белая часовня, коралловая кнопка */
+:root{color-scheme:light;--bg:#fff;--ink:#12233a;--soft:#51637a;--line:#dbe3ec;--blue:#17508f;--tint:#ffeddd;--act:#c9401c;--card:#fff;--del:#b02a0c;}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1a2b;--ink:#eef4fb;--soft:#a9bbd0;--line:#25384f;--blue:#8fc1f5;--tint:#3a2a26;--card:#15263b;--del:#ff9d82;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1a2b;--ink:#eef4fb;--soft:#a9bbd0;--line:#25384f;--blue:#8fc1f5;--tint:#3a2a26;--card:#15263b;--del:#ff9d82;}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:hidden;display:flex;flex-direction:column}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.05}h2{font-size:22px;line-height:1.2}h3{font-size:17px;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:start}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);color:var(--ink)}
+.go{background:var(--act);border-color:var(--act);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.s{color:var(--soft);font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#events,#people,#photos{padding-top:env(safe-area-inset-top,0px)}
+</style></head><body>
+<style>
+main{flex:1;overflow-y:auto;overflow-x:hidden}
+.w{max-width:1000px;margin:auto;padding:24px 16px 40px}
+.hero{position:relative;color:#fff;background:#17508f;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative;max-width:1000px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 236px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;margin-bottom:20px}
+.top button{min-height:44px;padding:0 14px;border-radius:12px;background:#0d3565;color:#fff;font-size:15px}
+.hero h1{margin:4px 0 8px;font-size:clamp(32px,8vw,46px);max-width:14em;overflow-wrap:anywhere}
+.hero p{font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero .b:not(.go){background:#fff;color:#12233a;border-color:#fff}
+.two{display:grid;gap:32px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.hd .b{padding:8px 16px;flex:none}
+.row{display:flex;width:100%;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row>button:first-child,.row>.g{flex:1;display:flex;gap:14px;align-items:center;min-height:44px}
+.row .g2{flex:1;overflow-wrap:anywhere}
+.d{flex:none;width:54px;text-align:center;border-radius:12px;background:var(--tint);padding:6px 0;line-height:1.15;font-size:13px}
+.d b{display:block;font-size:22px}
+.bd{background:var(--tint);border-radius:18px;padding:18px;margin-bottom:28px}
+.bd .row{border-color:transparent;padding:8px 0}
+.bd .row+.row{border-color:var(--line)}
+.note{margin-top:32px;font-size:14px;color:var(--soft)}
+.link{color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+</style>
+<main id="main">
+<section id="home">
+ <div class="hero">
+  <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#17508f"/><stop offset=".78" stop-color="#4d8dc4"/><stop offset="1" stop-color="#ffc9a0"/></linearGradient></defs>
+   <path fill="url(#sky)" d="M0 0h800v520H0z"/>
+   <circle cx="545" cy="432" r="46" fill="#ffe6c4"/>
+   <path fill="#7fa9cf" d="M0 440q120-60 260-22t290-14 250 10v106H0z"/>
+   <path fill="#3b6e9f" d="M0 470q200-54 420-18t380-22v90H0z"/>
+   <path fill="#1c4672" d="M0 498q240-40 470-20t330-8v50H0z"/>
+   <g><path fill="#fff" d="M362 424l44-34 44 34v66h-88z"/><path fill="#d5e2ef" d="M362 424l44-34v100h-44z"/>
+   <path fill="#c9401c" d="M354 428l52-42 52 42-5 6-47-37-47 37z"/>
+   <path fill="#fff" d="M318 380h34v110h-34z"/><path fill="#d5e2ef" d="M318 380h13v110h-13z"/><path fill="#c9401c" d="M312 382l23-40 23 40z"/>
+   <path stroke="#fff" stroke-width="4" d="M335 344v-26m-8 9h16"/>
+   <path fill="#ffb562" d="M396 490v-28a10 10 0 0 1 20 0v28zM330 420v-14a5 5 0 0 1 10 0v14zM374 456v-12a5 5 0 0 1 10 0v12zM428 456v-12a5 5 0 0 1 10 0v12z"/></g>
+   <path fill="#123558" d="M268 492q-22-30 0-70 22 40 0 70zM492 490q-17-24 0-56 17 32 0 56zM520 492q-13-18 0-42 13 24 0 42z"/>
+  </svg>
+  <div><div class="top"><span id="cname"></span><button id="set">Настройки</button></div><div id="next"></div></div>
+ </div>
+ <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="hb"></div>
+  <div class="two"><div><div class="hd"><h2>Скоро</h2><a class="link" href="#events">Все события</a></div><div id="soon"></div></div>
+  <div><div class="hd"><h2>Объявления</h2><button class="b" data-add="news">Добавить</button></div><div id="news"></div></div></div>
+  <p class="note">Пробная версия. События, имена и альбомы вымышленные, ссылка на собрание учебная. Ваши изменения видны только на этом устройстве.<br>Версия 0.1</p></div>
+</section>
+<section id="events" hidden><div class="w"><div class="hd"><h1>События</h1><button class="b go" data-add="event">Добавить</button></div><p class="s" style="margin-bottom:16px">Нажмите на событие, чтобы изменить его.</p><div id="evs"></div></div></section>
+<section id="people" hidden><div class="w"><div class="hd"><h1>Дни рождения</h1><button class="b go" data-add="person">Добавить</button></div><p class="s" style="margin-bottom:16px">Ближайшие сверху. Год рождения указывать не нужно.</p><div id="ppl"></div></div></section>
+<style>
+.al{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;margin-top:12px}
+.al button svg{width:100%;display:block;border-radius:16px;margin-bottom:8px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:16px}
+.ph img,.ph video,.ph svg{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+</style>
+<section id="photos" hidden><div class="w" id="pw"></div></section>
+</main>
+<style>
+nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{display:grid;justify-items:center;gap:2px;padding:8px 2px;font-size:13px;color:var(--soft);text-decoration:none;min-height:56px}
+nav a[aria-current]{color:var(--blue);font-weight:600}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav>
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+<a href="#events"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>События</a>
+<a href="#people"><svg viewBox="0 0 24 24"><path d="M4 20v-8h16v8zM4 16q4 3 8 0t8 0M12 12V8M12 5v0"/></svg>Дни рожд.</a>
+<a href="#photos"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M16 9v0"/></svg>Фото</a>
+</nav>
+<style>
+dialog{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:0;border-radius:20px;padding:20px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#081424b3}
+label{display:block;margin-top:14px;font-weight:500;font-size:15px}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;appearance:none}
+textarea{min-height:120px;resize:vertical}
+dialog .del{color:var(--del);margin-inline-start:auto}
+#push{position:fixed;z-index:9;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:440px;margin:auto;background:#f4f6f9;color:#12233a;border-radius:20px;padding:14px 16px;box-shadow:0 10px 40px #0006;animation:dn .35s ease-out}
+#push .s{color:#51637a;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+#push button{min-height:44px;padding:0 6px;color:#17508f;font-weight:600}
+@keyframes dn{from{transform:translateY(-130%)}}
+</style>
+<dialog id="dlg"><form id="frm"></form></dialog>
+<div id="push" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='church-proto-1',DAY=864e5,WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],WE=['Каждое воскресенье','Каждый понедельник','Каждый вторник','Каждую среду','Каждый четверг','Каждую пятницу','Каждую субботу'];
+const p2=n=>String(n).padStart(2,'0'),day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),plus=n=>{const d=day0(new Date());d.setDate(d.getDate()+n);return d};
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),md=d=>iso(d).slice(5),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pl=(n,a,b,c)=>n+' '+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+const gap=d=>Math.round((day0(d)-plus(0))/DAY),when=n=>n==0?'сегодня':n==1?'завтра':'через '+pl(n,'день','дня','дней');
+const seed=()=>({name:'Наша церковь',
+event:[{id:'e1',title:'Воскресное собрание',rep:'0',time:'10:00',place:'Главный зал',link:'https://example.com/sobranie',rem:'60'},
+{id:'e2',title:'Молитвенная встреча',rep:'3',time:'19:00',place:'Онлайн',link:'https://example.com/molitva',rem:'60'},
+{id:'e3',title:'Молодёжное общение',rep:'5',time:'18:30',place:'Малый зал',link:'',rem:'1440'},
+{id:'e4',title:'Общий обед после собрания',rep:'',date:iso(plus(11)),time:'13:00',place:'Столовая',link:'',rem:'1440'},
+{id:'e5',title:'Планируем летний лагерь',rep:'',date:iso(plus(24)),time:'17:00',place:'Малый зал',link:'',rem:'1440'}],
+news:[{id:'n1',title:'Нужны помощники на кухню',text:'Для общего обеда ищем четырёх человек. Скажите Марине после собрания.',ts:Date.now()-3*36e5},
+{id:'n2',title:'Репетиция хора перенесена',text:'На этой неделе встречаемся на полчаса позже.',ts:Date.now()-DAY}],
+person:[['Анна Миллер',0],['Виктор Браун',1],['Марина Вебер',6],['Давид Кох',19],['Елена Фишер',48],['Пётр Шмидт',97]].map(([name,n],i)=>({id:'p'+i,name,md:md(plus(n))}))});
+let S=seed();try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.event)S=j}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}draw()};
+
+const start=e=>{const [h,m]=e.time.split(':').map(Number),n=new Date();let d;
+ if(e.rep===''){const [y,mo,da]=e.date.split('-').map(Number);d=new Date(y,mo-1,da,h,m);return +d+72e5<+n?null:d}
+ d=plus((+e.rep-n.getDay()+7)%7);d.setHours(h,m);if(+d+72e5<+n)d.setDate(d.getDate()+7);return d};
+const list=()=>S.event.map(e=>({...e,at:start(e)})).filter(e=>e.at).sort((a,b)=>a.at-b.at);
+const bday=p=>{const [m,d]=p.md.split('-').map(Number),n=plus(0);let x=new Date(n.getFullYear(),m-1,d);if(x<n)x=new Date(n.getFullYear()+1,m-1,d);return{...p,at:x,n:gap(x)}};
+const folks=()=>S.person.map(bday).sort((a,b)=>a.at-b.at);
+const url=u=>/^https:\/\//i.test(u||'')?u:'';
+const box=d=>`<span class="d"><b>${d.getDate()}</b>${d.toLocaleDateString('ru',{month:'short'}).replace('.','')}</span>`;
+const evRow=e=>`<div class="row"><button data-ed="event:${esc(e.id)}">${box(e.at)}<span class="g2"><h3>${esc(e.title)}</h3><span class="s">${e.rep!==''?WE[+e.rep]:WD[e.at.getDay()][0].toUpperCase()+WD[e.at.getDay()].slice(1)} в ${esc(e.time)}${e.place?', '+esc(e.place):''}</span></span></button>${url(e.link)?`<a class="link" target="_blank" rel="noopener" href="${esc(e.link)}">Войти</a>`:''}</div>`;
+const pRow=p=>`<div class="row"><button data-ed="person:${esc(p.id)}">${box(p.at)}<span class="g2"><h3>${esc(p.name)}</h3><span class="s">${when(p.n)}</span></span></button>${p.n<2?`<button class="b go" data-hi="${esc(p.id)}">Поздравить</button>`:''}</div>`;
+
+const scene={lake:'<path fill="#8cc4e8" d="M0 0h260v170H0z"/><path fill="#4c86ad" d="M0 82l60-40 50 34 60-48 90 54v20H0z"/><path fill="#1f649c" d="M0 96h260v74H0z"/><path stroke="#bfe0f5" stroke-width="4" d="M30 120h60M120 136h80M60 152h50"/><circle cx="205" cy="34" r="15" fill="#fff3d6"/>',
+camp:'<path fill="#f7b98a" d="M0 0h260v170H0z"/><path fill="#2f6b4f" d="M0 110l24-50 22 44 24-60 26 62 30-48 28 46 30-60 26 56 24-40 26 44v66H0z"/><path fill="#1d4a37" d="M0 128h260v42H0z"/><path fill="#fff" d="M60 146l36-56 36 56z"/><path fill="#c9401c" d="M96 90l36 56h-22z"/><path fill="#17508f" d="M150 148l28-42 28 42z"/>',
+wheat:'<path fill="#5b9bd0" d="M0 0h260v170H0z"/><path fill="#f0b23c" d="M0 92q130-30 260 0v78H0z"/><path fill="#d48f1d" d="M0 126q130-26 260 0v44H0z"/><circle cx="54" cy="40" r="18" fill="#fff0c2"/><g fill="#a8371a"><circle cx="112" cy="138" r="13"/><circle cx="136" cy="142" r="13"/></g><circle cx="158" cy="136" r="15" fill="#e8762c"/>'};
+const pic=k=>`<svg viewBox="0 0 260 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene[k]}</svg>`;
+const albums=[{k:'lake',t:'Крещение на озере',f:[]},{k:'camp',t:'Летний лагерь',f:[]},{k:'wheat',t:'Праздник урожая',f:[]}];let alb=null;
+const drawPh=()=>{const a=albums[alb];$('pw').innerHTML=a?`<button class="link" data-al="">Все альбомы</button><div class="hd"><h1>${a.t}</h1></div><label class="b go" for="file" style="margin:8px 0">Добавить фото или видео</label><input id="file" type="file" accept="image/*,video/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"><p class="s">В пробной версии файлы остаются только до закрытия страницы и никуда не отправляются.</p><div class="ph">${a.f.map(f=>f.v?`<video controls playsinline src="${f.u}"></video>`:`<a href="${f.u}" data-big="${f.u}"><img alt="Фото из альбома" src="${f.u}"></a>`).join('')}${pic(a.k)}</div>`
+:`<h1>Фото и видео</h1><div class="al">${albums.map((a,i)=>`<button data-al="${i}">${pic(a.k)}<h3>${a.t}</h3><span class="s">${a.f.length?'Добавлено: '+a.f.length:'Откройте и добавьте свои'}</span></button>`).join('')}</div>`};
+
+function draw(){const L=list(),e=L[0],P=folks(),T=P.filter(p=>p.n<2);$('cname').textContent=S.name;
+ if(e){const n=gap(e.at),now=e.at<=new Date();$('next').innerHTML=`<p>${now?'Идёт сейчас':'Ближайшее, '+when(n)}</p><h1>${esc(e.title)}</h1><p>${WD[e.at.getDay()]}, ${e.at.toLocaleDateString('ru',{day:'numeric',month:'long'})}, в ${esc(e.time)}${e.place?'<br>'+esc(e.place):''}</p><div class="acts">${url(e.link)?`<a class="b go" target="_blank" rel="noopener" href="${esc(e.link)}">Войти на собрание</a>`:''}<button class="b" id="demo">Показать напоминание</button></div>`}
+ else $('next').innerHTML='<h1>Событий пока нет</h1><div class="acts"><button class="b go" data-add="event">Добавить событие</button></div>';
+ $('hb').innerHTML=T.length?'<h2>Не забудьте поздравить</h2>'+T.map(pRow).join(''):P[0]?`<h2>Ближайший день рождения</h2>${pRow(P[0])}`:'<h2>Дни рождения</h2><p class="s">Добавьте людей, и здесь появится, кого поздравить.</p>';
+ $('soon').innerHTML=L.slice(1,4).map(evRow).join('')||'<p class="s">Больше ничего не запланировано.</p>';
+ $('evs').innerHTML=L.map(evRow).join('')||'<p>Добавьте первое событие.</p>';
+ $('ppl').innerHTML=P.map(pRow).join('')||'<p>Добавьте первого человека.</p>';
+ $('news').innerHTML=[...S.news].sort((a,b)=>b.ts-a.ts).map(n=>`<div class="row"><button data-ed="news:${esc(n.id)}"><span class="g2"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><span class="s">${new Date(n.ts).toLocaleDateString('ru',{day:'numeric',month:'long'})}</span></span></button></div>`).join('')||'<p class="s">Объявлений нет.</p>'}
+
+let cur=null;const F={
+event:{t:'событие',f:[['title','Название','text',1],['rep','Когда','sel',0,[['','Один раз'],...[1,2,3,4,5,6,0].map(i=>[String(i),WE[i]])]],['date','Дата','date',1],['time','Время','time',1],['place','Место','text'],['link','Ссылка на собрание (https://…)','url'],['rem','Напомнить','sel',0,[['10','За 10 минут'],['60','За 1 час'],['1440','За 1 день'],['no','Не напоминать']]]],d:()=>({rep:'',date:iso(plus(7)),time:'10:00',rem:'60'})},
+news:{t:'объявление',f:[['title','Заголовок','text',1],['text','Текст','area']],d:()=>({})},
+person:{t:'день рождения',f:[['name','Имя и фамилия','text',1],['dd','День','sel',0,Array.from({length:31},(_,i)=>[p2(i+1),i+1])],['mm','Месяц','sel',0,Array.from({length:12},(_,i)=>[p2(i+1),new Date(2024,i,1).toLocaleDateString('ru',{month:'long'})])]],d:()=>({dd:'01',mm:'01'})},
+set:{t:'Настройки',f:[['name','Название церкви','text',1]],d:()=>({name:S.name})}};
+function form(k,id,v){const c=F[k],o=id&&S[k].find(x=>x.id===id);cur={k,id};v=v||{...c.d(),...o};if(k==='person'&&o&&!v.dd)[v.mm,v.dd]=o.md.split('-');
+ $('frm').innerHTML=`<h2>${k==='set'?c.t:(id?'Изменить ':'Добавить ')+c.t}</h2>`+c.f.map(([n,l,t,r,op])=>`<label id="l-${n}">${l}${t==='sel'?`<select id="f-${n}" name="${n}">${op.map(([a,b])=>`<option value="${a}"${a===v[n]?' selected':''}>${b}</option>`).join('')}</select>`:t==='area'?`<textarea id="f-${n}" name="${n}">${esc(v[n])}</textarea>`:`<input id="f-${n}" name="${n}" type="${t}" ${r?'required':''} value="${esc(v[n])}"${t==='url'?' pattern="https://.+"':''}>`}</label>`).join('')+`<div class="acts"><button class="b go">Сохранить</button><button type="button" class="b" data-x>Отмена</button>${id?'<button type="button" class="b del" data-del>Удалить</button>':k==='set'?'<button type="button" class="b del" data-reset>Вернуть примеры</button>':''}</div>`;
+ sync();if(!$('dlg').open)$('dlg').showModal()}
+const sync=()=>{const r=$('f-rep');if(r){$('l-date').hidden=r.value!=='';$('f-date').disabled=r.value!==''}};
+const vals=()=>Object.fromEntries(new FormData($('frm')));
+$('frm').addEventListener('change',sync);
+$('frm').addEventListener('submit',ev=>{ev.preventDefault();const v=vals(),{k,id}=cur;if(k==='hi')return;
+ if(k==='set')S.name=v.name;else{if(k==='person'){const last=new Date(2024,+v.mm,0).getDate();v.md=v.mm+'-'+p2(Math.min(+v.dd,last));delete v.dd;delete v.mm}
+ const o=id&&S[k].find(x=>x.id===id);if(o)Object.assign(o,v);else S[k].push({id:uid(),ts:Date.now(),...v})}
+ $('dlg').close();save()});
+$('dlg').addEventListener('close',()=>cur=null);
+function greet(id){const p=S.person.find(x=>x.id===id);if(!p)return;cur={k:'hi',id};const n=p.name.split(' ')[0];
+ $('frm').innerHTML=`<h2>Поздравить: ${esc(p.name)}</h2><label>Текст можно изменить<textarea id="f-hi" name="hi">${esc(n)}, с днём рождения! Пусть Господь благословит тебя здоровьем, радостью и миром в сердце. Мы рады, что ты с нами!</textarea></label><p class="s" id="cp" role="status" style="margin-top:8px">Скопируйте и вставьте в Signal или другое сообщение.</p><div class="acts"><button type="button" class="b go" data-copy>Скопировать</button><button type="button" class="b" data-x>Закрыть</button></div>`;$('dlg').showModal()}
+let pt;function push(){const e=list()[0];if(!e)return;const r={10:'через 10 минут',60:'через 1 час',1440:'завтра'}[e.rem]||'скоро';
+ $('push').innerHTML=`<div class="s"><span>${esc(S.name)}, сейчас</span><button data-px>Закрыть</button></div><h3>${esc(e.title)} ${r}</h3><p>Начало в ${esc(e.time)}${e.place?', '+esc(e.place):''}</p>${url(e.link)?`<a class="link" style="color:#17508f" target="_blank" rel="noopener" href="${esc(e.link)}">Войти на собрание</a>`:''}`;$('push').hidden=false;clearTimeout(pt);pt=setTimeout(()=>$('push').hidden=true,9000)}
+
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(t.id==='set')form('set');else if(t.id==='demo')push();else if('px'in d)$('push').hidden=true;
+ else if(d.add)form(d.add);else if(d.ed){const i=d.ed.indexOf(':');form(d.ed.slice(0,i),d.ed.slice(i+1))}
+ else if(d.hi)greet(d.hi);else if('x'in d)$('dlg').close();
+ else if('del'in d){if(d.sure){const{k,id}=cur;S[k]=S[k].filter(x=>x.id!==id);$('dlg').close();save()}else{d.sure=1;t.textContent='Точно удалить?'}}
+ else if('reset'in d){if(d.sure){S=seed();$('dlg').close();save()}else{d.sure=1;t.textContent='Стереть всё моё?'}}
+ else if('copy'in d){const x=$('f-hi'),ok=m=>$('cp').textContent=m;navigator.clipboard?.writeText(x.value).then(()=>ok('Скопировано. Теперь вставьте в сообщение.'),()=>{x.select();ok('Текст выделен, скопируйте его вручную.')})}
+ else if('al'in d){alb=d.al===''?null:+d.al;drawPh();$('main').scrollTop=0}
+ else if(d.big){ev.preventDefault();cur={k:'hi'};$('frm').innerHTML=`<img alt="Фото из альбома" style="width:100%;border-radius:12px" src="${d.big}"><div class="acts"><button type="button" class="b" data-x>Закрыть</button></div>`;$('dlg').showModal()}});
+$('pw').addEventListener('change',ev=>{if(ev.target.id!=='file')return;for(const f of ev.target.files)albums[alb].f.unshift({u:URL.createObjectURL(f),v:f.type.startsWith('video')});drawPh()});
+const route=()=>{const h=location.hash.slice(1),v=['home','events','people','photos'].includes(h)?h:'home';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('main').scrollTop=0};
+addEventListener('hashchange',route);draw();drawPh();route();setInterval(draw,60000);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>cur&&F[cur.k]?{k:cur.k,id:cur.id,v:vals()}:{});
+const boot=d=>{if(d&&F[d.k])form(d.k,d.id,d.v)};hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script>
+<script>{
+// Подсказка, как установить на экран, и тихое обновление
+const box=document.getElementById('inst'),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const on=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!on&&ios){box.innerHTML='<h2>Поставьте на экран телефона</h2><p>В Safari нажмите «Поделиться», затем «На экран „Домой“».</p>';box.hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();box.innerHTML='<h2>Поставьте на экран телефона</h2><div class="acts"><button class="b go" id="ins">Установить</button></div>';box.hidden=false;document.getElementById('ins').onclick=()=>{e.prompt();box.hidden=true}});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script>
+</body></html>

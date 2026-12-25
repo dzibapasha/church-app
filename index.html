@@ -75,10 +75,10 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
   </svg>
   <div><div class="top"><img src="logo.png" alt=""><span id="cname"></span><div class="lg" role="group" aria-label="Язык / Мова / Sprache"><button data-lang="ru" lang="ru" aria-label="Русский">RU</button><button data-lang="uk" lang="uk" aria-label="Українська">UA</button><button data-lang="de" lang="de" aria-label="Deutsch">DE</button></div></div><div id="next"></div></div>
  </div>
- <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="hb"></div>
+ <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="mine" hidden></div><div class="bd" id="hb"></div>
   <div class="two"><div><div class="hd"><h2 data-t="soon"></h2><a class="link" href="#events" data-t="all"></a></div><div id="soon"></div></div>
   <div><div class="hd"><h2 data-t="news"></h2><button class="b" data-add="news" data-t="add"></button></div><div id="news"></div></div></div>
-  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.4</p></div>
+  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.5</p></div>
 </section>
 <section id="events" hidden><div class="w"><div class="hd"><h1 data-t="events"></h1><button class="b go" data-add="event" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="evhint"></p><div id="evs"></div><h2 class="sec" data-t="weekly"></h2><div id="wk"></div></div></section>
 <section id="people" hidden><div class="w"><div class="hd"><h1 data-t="bdays"></h1><button class="b go" data-add="person" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="bdhint"></p><div id="ppl"></div></div></section>
@@ -88,13 +88,15 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
 .ct span{flex:1;overflow-wrap:anywhere}.ct b{display:block;font-weight:600}
 .pl{border-top:1px solid var(--line);padding:18px 0}
 .pl dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 12px;margin:10px 0 0}.pl dt{color:var(--soft)}.pl dd{margin:0;font-weight:500}
+.pl dl.me dt,.pl dl.me dd{font-weight:400}.pl .my{background:var(--tint);border-radius:6px;padding:0 6px;margin-left:-6px;font-weight:700!important}
+.du{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .ck{display:flex;gap:12px;align-items:center;min-height:48px;margin:0;border-top:1px solid var(--line);font-size:16px;font-weight:400}
 .ck input{appearance:auto;width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:#c9401c}
 .ck input:checked+span{color:var(--soft);text-decoration:line-through}
 </style>
 <section id="church" hidden><div class="w"><h1 id="ch1"></h1><div class="bd" id="me" style="margin:16px 0"></div><div id="cts"></div></div></section>
 <section id="users" hidden><div class="w"><a class="link" href="#church" data-t="back"></a><h1 data-t="users"></h1><div class="two" style="margin-top:16px"><div id="ulist"></div><div id="uinv"></div></div></div></section>
-<section id="team" hidden><div class="w"><a class="link" href="#church" data-t="back"></a><h1 data-t="team"></h1><p class="s" style="margin:8px 0 16px" data-t="teamnote"></p><div class="two"><div id="plan"></div><div id="chk"></div></div>
+<section id="team" hidden><div class="w"><a class="link" href="#church" data-t="back"></a><h1 data-t="team"></h1><p class="s" style="margin:8px 0 16px" data-t="teamnote"></p><div id="duty" style="margin-bottom:32px"></div><div class="two"><div id="plan"></div><div id="chk"></div></div>
 <div id="edbox"><h2 class="sec" data-t="editT"></h2><p class="s" data-t="editN"></p><div class="acts"><button class="b" id="edit"></button></div></div></div></section>
 <style>
 .al{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;margin-top:12px}

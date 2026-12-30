@@ -58,6 +58,22 @@ f:{event:['Termin hinzufügen','Termin ändern'],news:['Ankündigung hinzufügen
 rem:{10:'10 Minuten vorher',60:'1 Stunde vorher',1440:'1 Tag vorher',no:'Nicht erinnern'},in:{10:'in 10 Minuten',60:'in 1 Stunde',1440:'morgen',no:'demnächst'},
 save:'Speichern',cancel:'Abbrechen',del:'Löschen',sure:'Wirklich löschen?',close:'Schließen',copy:'Kopieren',hiT:'Gratulieren: ',hiL:'Der Text kann geändert werden',hiH:'Kopieren und in Signal oder eine andere Nachricht einfügen.',copied:'Kopiert. Jetzt in die Nachricht einfügen.',sel:'Text ist markiert, bitte von Hand kopieren.',
 wish:n=>n+', alles Gute zum Geburtstag! Der Herr segne dich mit Gesundheit, Freude und Frieden im Herzen. Schön, dass du bei uns bist!',pnow:'jetzt',starts:'Beginn um',inst:'Zum Startbildschirm hinzufügen',instI:'In Safari auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.',instB:'Installieren'}};
+// ---------- Тексты календаря года ----------
+Object.assign(T.ru,{yT:'Календарь на год',yS:'Мероприятия, начало и конец, свободные даты',y:{year:'Год',month:'Месяц',add:'Добавить мероприятие',edit:'Изменить мероприятие',no:'Календарь года вам пока не открыт. Доступ даёт администратор.',grp:'Показать занятия недели',sch:'Школьные каникулы NRW',maybe:'Предварительно',reg:'Обычные собрания',all:'Все мероприятия года',none:'На этот год мероприятий ещё нет.',title:'Название',from:'Начало, дата',to:'Конец, дата',t1:'Время начала',t2:'Время конца',day:'Весь день',kind:'Вид',venue:'Где',status:'Точно или нет',resp:'Ответственный',note:'Заметка',pub:'Показать в «Событиях» всем, кто вошёл',pubH:'Вместе с ответственным и заметкой.',
+kinds:{feast:'Праздник',study:'Семинар, учёба',guests:'Гости',youth:'Дети и молодёжь',family:'Семьи',other:'Другое'},venues:{house:'Дом молитвы',away:'В другом месте'},stats:{ok:'Точно',maybe:'Предварительно'},
+free:'Свободно',busy:'Уже занято:',soft:'В это же время:',softN:'Сохранить можно, но сначала проверьте.',softQ:'Нажмите «Сохранить» ещё раз, если всё верно.',late:'Пока вы вносили, эту дату занял другой человек. Выберите другое время.',back:'Конец должен быть позже начала.',long:'Не больше 60 дней подряд.',start:'Начало',end:'Конец',len:'Длительность',days:'дн.',of:'из',off:'Отменено',cancel:'Отменить в этот день',restore:'Вернуть собрание',vis:'Видно',visAll:'всем, кто вошёл',visCal:'только с доступом к календарю',
+acc:'Календарь года',accs:{none:'не видит',view:'смотрит',edit:'вносит'},accR:'Календарь года: вносит (по роли)'},
+hol:['Новый год','Страстная пятница','Пасха','Пасхальный понедельник','День труда','Вознесение','Троица','Духов день','Праздник Тела Христова','День единства','День всех святых','Рождество','Второй день Рождества']});
+Object.assign(T.uk,{yT:'Календар на рік',yS:'Заходи, початок і кінець, вільні дати',y:{year:'Рік',month:'Місяць',add:'Додати захід',edit:'Змінити захід',no:'Календар року вам поки не відкрито. Доступ надає адміністратор.',grp:'Показати заняття тижня',sch:'Шкільні канікули NRW',maybe:'Попередньо',reg:'Звичайні зібрання',all:'Усі заходи року',none:'На цей рік заходів ще немає.',title:'Назва',from:'Початок, дата',to:'Кінець, дата',t1:'Час початку',t2:'Час закінчення',day:'Увесь день',kind:'Вид',venue:'Де',status:'Точно чи ні',resp:'Відповідальний',note:'Нотатка',pub:'Показати в «Подіях» усім, хто увійшов',pubH:'Разом із відповідальним і нотаткою.',
+kinds:{feast:'Свято',study:'Семінар, навчання',guests:'Гості',youth:'Діти та молодь',family:'Сім’ї',other:'Інше'},venues:{house:'Дім молитви',away:'В іншому місці'},stats:{ok:'Точно',maybe:'Попередньо'},
+free:'Вільно',busy:'Уже зайнято:',soft:'У цей самий час:',softN:'Зберегти можна, але спершу перевірте.',softQ:'Натисніть «Зберегти» ще раз, якщо все правильно.',late:'Поки ви вносили, цю дату зайняла інша людина. Виберіть інший час.',back:'Кінець має бути пізніше за початок.',long:'Не більше 60 днів поспіль.',start:'Початок',end:'Кінець',len:'Тривалість',days:'дн.',of:'з',off:'Скасовано',cancel:'Скасувати цього дня',restore:'Повернути зібрання',vis:'Видно',visAll:'усім, хто увійшов',visCal:'лише з доступом до календаря',
+acc:'Календар року',accs:{none:'не бачить',view:'переглядає',edit:'вносить'},accR:'Календар року: вносить (за роллю)'},
+hol:['Новий рік','Страсна п’ятниця','Великдень','Великодній понеділок','День праці','Вознесіння','Трійця','День Святого Духа','Свято Тіла Христового','День єдності','День усіх святих','Різдво','Другий день Різдва']});
+Object.assign(T.de,{yT:'Jahreskalender',yS:'Veranstaltungen, Beginn und Ende, freie Termine',y:{year:'Jahr',month:'Monat',add:'Veranstaltung hinzufügen',edit:'Veranstaltung ändern',no:'Der Jahreskalender ist für Sie noch nicht freigeschaltet. Den Zugang gibt ein Administrator.',grp:'Wöchentliche Gruppen zeigen',sch:'Schulferien NRW',maybe:'Vorläufig',reg:'Regelmäßige Treffen',all:'Alle Veranstaltungen des Jahres',none:'Für dieses Jahr ist noch nichts eingetragen.',title:'Titel',from:'Beginn, Datum',to:'Ende, Datum',t1:'Uhrzeit Beginn',t2:'Uhrzeit Ende',day:'Ganztägig',kind:'Art',venue:'Wo',status:'Fest oder vorläufig',resp:'Verantwortlich',note:'Notiz',pub:'Allen Angemeldeten unter „Termine“ zeigen',pubH:'Samt Verantwortlichem und Notiz.',
+kinds:{feast:'Fest',study:'Seminar, Schulung',guests:'Gäste',youth:'Kinder und Jugend',family:'Familien',other:'Sonstiges'},venues:{house:'Gebetshaus',away:'An einem anderen Ort'},stats:{ok:'Fest',maybe:'Vorläufig'},
+free:'Frei',busy:'Schon belegt:',soft:'Zur gleichen Zeit:',softN:'Speichern ist möglich, bitte vorher prüfen.',softQ:'Bitte noch einmal auf „Speichern“ tippen, wenn alles stimmt.',late:'Inzwischen hat jemand anderes diesen Termin belegt. Bitte eine andere Zeit wählen.',back:'Das Ende muss nach dem Beginn liegen.',long:'Höchstens 60 Tage am Stück.',start:'Beginn',end:'Ende',len:'Dauer',days:'Tage',of:'von',off:'Fällt aus',cancel:'An diesem Tag absagen',restore:'Treffen wieder ansetzen',vis:'Sichtbar für',visAll:'alle Angemeldeten',visCal:'nur mit Zugang zum Kalender',
+acc:'Jahreskalender',accs:{none:'sieht nicht',view:'sieht',edit:'trägt ein'},accR:'Jahreskalender: trägt ein (durch die Rolle)'},
+hol:['Neujahr','Karfreitag','Ostersonntag','Ostermontag','Tag der Arbeit','Christi Himmelfahrt','Pfingstsonntag','Pfingstmontag','Fronleichnam','Tag der Deutschen Einheit','Allerheiligen','1. Weihnachtstag','2. Weihnachtstag']});
 const APP='https://dzibapasha.github.io/church-app/';
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -72,34 +88,41 @@ const ADDR='Am Lippbach 1A, 59269 Beckum',MAP='https://www.google.com/maps/searc
 for(const k of['church-proto-1','church-beckum-1','church-beckum-2','church-plan-1'])try{localStorage.removeItem(k)}catch{}
 const CK='church-cache-1',sb=window.supabase?window.supabase.createClient(CONFIG.url,CONFIG.key,{auth:{storageKey:'church-auth',detectSessionInUrl:false}}):null;
 // S это то, что показывает экран. До первой загрузки берём расписание из schedule.js
-let me=null,S={event:SCHEDULE.map(e=>({link:'',...e})),news:[],person:[],plan:[],duty:[]};
+let me=null,S={event:SCHEDULE.map(e=>({link:'',...e})),news:[],person:[],plan:[],duty:[],book:[]};
 try{const c=JSON.parse(get(CK));if(c&&c.S&&c.S.event){S=c.S;me=c.me}}catch{}
-S.duty=S.duty||[];
-const R={member:1,operator:2,editor:3,admin:4},rank=()=>me?R[me.role]||0:0;
+S.duty=S.duty||[];S.book=S.book||[];
+const R={member:1,operator:2,editor:3,admin:4},rank=()=>me?R[me.role]||0:0,calLv=()=>rank()>2?2:me?{view:1,edit:2}[me.cal]||0:0;
 const keep=()=>put(CK,JSON.stringify({S,me}));
 let busy=false;
 async function load(){if(!sb||busy)return;busy=true;try{
  const {data:{session}}=await sb.auth.getSession();let m=null;
- if(session){const r=await sb.from('members').select('user_id,name,role').eq('user_id',session.user.id).maybeSingle();if(r.error)throw r.error;m=r.data}
+ if(session){const r=await sb.from('members').select('user_id,name,role,cal').eq('user_id',session.user.id).maybeSingle();if(r.error)throw r.error;m=r.data}
  const none={data:[]},q=(n,t,c='*')=>n?sb.from(t).select(c):none,rk=m?R[m.role]:0;
- const [ev,li,ne,pe,pn,du]=await Promise.all([q(1,'events','id,kind,rep,date,from_date,time,end_time,title,place,rem'),q(rk,'event_links','event_id,url'),q(rk,'news','id,title,body,created_at'),q(rk,'birthdays','id,name,md'),q(rk>1,'plans','id,date,time,title,lead,sing,usher,program'),q(rk>1,'duties','id,month,dow,posts')]);
- for(const x of[ev,li,ne,pe,pn,du])if(x.error)throw x.error;
+ const [ev,li,ne,pe,pn,du,bk]=await Promise.all([q(1,'events','id,kind,rep,date,from_date,time,end_time,title,place,rem,skip'),q(rk,'event_links','event_id,url'),q(rk,'news','id,title,body,created_at'),q(rk,'birthdays','id,name,md'),q(rk>1,'plans','id,date,time,title,lead,sing,usher,program'),q(rk>1,'duties','id,month,dow,posts'),q(rk,'bookings','id,title,d1,d2,t1,t2,kind,venue,status,resp,note,pub')]);
+ for(const x of[ev,li,ne,pe,pn,du,bk])if(x.error)throw x.error;
  const L=Object.fromEntries(li.data.map(x=>[x.event_id,x.url]));me=m;
- S={event:ev.data.map(e=>({...e,date:e.date||'',from:e.from_date||'',end:e.end_time||'',place:e.place||'',link:L[e.id]||''})),news:ne.data.map(n=>({id:n.id,title:n.title,text:n.body||'',ts:+new Date(n.created_at)})),person:pe.data,plan:pn.data,duty:du.data};
+ S={event:ev.data.map(e=>({...e,date:e.date||'',from:e.from_date||'',end:e.end_time||'',place:e.place||'',link:L[e.id]||''})),news:ne.data.map(n=>({id:n.id,title:n.title,text:n.body||'',ts:+new Date(n.created_at)})),person:pe.data,plan:pn.data,duty:du.data,book:bk.data.map(b=>({...b,t1:(b.t1||'').slice(0,5),t2:(b.t2||'').slice(0,5)}))};
  keep();paint()}catch(e){console.warn('load',e&&e.message)}finally{busy=false}}
 const endOf=e=>{const x=new Date(e.at);if(e.end){const [h,m]=e.end.split(':').map(Number);x.setHours(h,m);if(x>e.at)return x}return new Date(+e.at+72e5)};
 const start=e=>{const [h,m]=e.time.split(':').map(Number),n=new Date(),over=d=>endOf({...e,at:d})<n,ymd=s=>{const [y,mo,da]=s.split('-').map(Number);return new Date(y,mo-1,da)};
- if(e.rep===''){const d=ymd(e.date);d.setHours(h,m);return over(d)?null:d}
+ const off=d=>(e.skip||[]).includes(iso(d));
+ if(e.rep===''){const d=ymd(e.date);d.setHours(h,m);return over(d)||off(d)?null:d}
  let b=plus(0);if(e.from&&ymd(e.from)>b)b=ymd(e.from);
- const d=new Date(b);d.setDate(d.getDate()+(+e.rep-d.getDay()+7)%7);d.setHours(h,m);if(over(d))d.setDate(d.getDate()+7);return d};
+ const d=new Date(b);d.setDate(d.getDate()+(+e.rep-d.getDay()+7)%7);d.setHours(h,m);if(over(d))d.setDate(d.getDate()+7);while(off(d))d.setDate(d.getDate()+7);return d};
 const list=()=>S.event.filter(e=>e.kind!=='g').map(e=>({...e,at:start(e)})).filter(e=>e.at).sort((a,b)=>a.at-b.at);
 const bday=p=>{const [m,d]=p.md.split('-').map(Number),n=plus(0);let x=new Date(n.getFullYear(),m-1,d);if(x<n)x=new Date(n.getFullYear()+1,m-1,d);return{...p,at:x,n:gap(x)}};
 const folks=()=>S.person.map(bday).sort((a,b)=>a.at-b.at),url=u=>/^https:\/\//i.test(u||'')?u:'';
 
+// мероприятия из календаря года, открытые всем, стоят в общем списке рядом с собраниями
+const YMD=x=>{const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)},hm=(d,x)=>{const [h,m]=x.split(':').map(Number);d.setHours(h,m);return d};
+const bs=b=>b.t1?hm(YMD(b.d1),b.t1):YMD(b.d1),be=b=>{const d=YMD(b.d2);if(b.t2)return hm(d,b.t2);d.setDate(d.getDate()+1);return d};
+const listAll=()=>list().concat(S.book.filter(b=>b.pub&&be(b)>new Date()).map(b=>({id:'bk~'+b.id,kind:'b',rep:'',title:b.title,at:bs(b),time:b.t1,end:b.t2,b,long:!b.t1||b.d1!==b.d2}))).sort((a,b)=>a.at-b.at);
+
 // ---------- Экран ----------
 const cap=s=>s[0].toUpperCase()+s.slice(1),box=d=>`<span class="d"><b>${d.getDate()}</b>${loc(d,{month:'short'}).replace('.','')}</span>`;
+const wh=(d,o)=>loc(d,{weekday:'short',day:'numeric',month:'long',...o}),bt=b=>b.d1===b.d2?(b.t1?b.t1+'–'+b.t2:t.y.day.toLowerCase()):wh(YMD(b.d1))+(b.t1?' '+b.t1:'')+' – '+wh(YMD(b.d2))+(b.t2?' '+b.t2:'');
 const tm=e=>esc(e.time)+(e.end?'–'+esc(e.end):'');
-const evRow=e=>`<div class="row"><button data-ed="event:${esc(e.id)}">${box(e.at)}<span class="g2"><h3>${esc(tx(e.title))}</h3><span class="s">${e.rep!==''?t.week[+e.rep]:cap(loc(e.at,{weekday:'long'}))} ${t.at} ${tm(e)}${tx(e.place)?', '+esc(tx(e.place)):''}</span></span></button>${url(e.link)?`<a class="link" target="_blank" rel="noopener" href="${esc(e.link)}">${t.joinS}</a>`:''}</div>`;
+const evRow=e=>`<div class="row"><button data-ed="event:${esc(e.id)}">${box(e.at)}<span class="g2"><h3>${esc(tx(e.title))}</h3><span class="s">${e.b?(e.b.d1===e.b.d2?cap(loc(e.at,{weekday:'long'}))+', ':'')+bt(e.b)+(e.b.status==='maybe'?', '+t.y.maybe.toLowerCase():''):(e.rep!==''?t.week[+e.rep]:cap(loc(e.at,{weekday:'long'})))+' '+t.at+' '+tm(e)}${tx(e.place)?', '+esc(tx(e.place)):''}</span></span></button>${url(e.link)?`<a class="link" target="_blank" rel="noopener" href="${esc(e.link)}">${t.joinS}</a>`:''}</div>`;
 const pRow=p=>`<div class="row"><button data-ed="person:${esc(p.id)}">${box(p.at)}<span class="g2"><h3>${esc(tx(p.name))}</h3><span class="s">${when(p.n)}</span></span></button>${p.n<2?`<button class="b go" data-hi="${esc(p.id)}">${t.hi}</button>`:''}</div>`;
 const scene={lake:'<path fill="#8cc4e8" d="M0 0h260v170H0z"/><path fill="#4c86ad" d="M0 82l60-40 50 34 60-48 90 54v20H0z"/><path fill="#1f649c" d="M0 96h260v74H0z"/><path stroke="#bfe0f5" stroke-width="4" d="M30 120h60M120 136h80M60 152h50"/><circle cx="205" cy="34" r="15" fill="#fff3d6"/>',
 camp:'<path fill="#f7b98a" d="M0 0h260v170H0z"/><path fill="#2f6b4f" d="M0 110l24-50 22 44 24-60 26 62 30-48 28 46 30-60 26 56 24-40 26 44v66H0z"/><path fill="#1d4a37" d="M0 128h260v42H0z"/><path fill="#fff" d="M60 146l36-56 36 56z"/><path fill="#c9401c" d="M96 90l36 56h-22z"/><path fill="#17508f" d="M150 148l28-42 28 42z"/>',
@@ -108,11 +131,11 @@ const pic=k=>`<svg viewBox="0 0 260 170" preserveAspectRatio="xMidYMid slice" ar
 const albums=['lake','camp','wheat'].map(k=>({k,f:[]}));let alb=null;
 const drawPh=()=>{const a=albums[alb];$('pw').innerHTML=a?`<button class="link" data-al="">${t.allalb}</button><div class="hd"><h1>${t[a.k]}</h1></div><label class="b go" for="file" style="margin:8px 0">${t.addph}</label><input id="file" type="file" accept="image/*,video/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"><p class="s">${t.phnote}</p><div class="ph">${a.f.map(f=>f.v?`<video controls playsinline src="${f.u}"></video>`:`<a href="${f.u}" data-big="${f.u}"><img alt="${t.phalt}" src="${f.u}"></a>`).join('')}${pic(a.k)}</div>`
 :`<h1>${t.albums}</h1><div class="al">${albums.map((a,i)=>`<button data-al="${i}">${pic(a.k)}<h3>${t[a.k]}</h3><span class="s">${a.f.length?t.added+a.f.length:t.openalb}</span></button>`).join('')}</div>`};
-function draw(){const L=list(),e=L[0],P=folks(),B=P.filter(p=>p.n<2);
- if(e){const now=e.at<=new Date();$('next').innerHTML=`<p>${now?t.now:t.next+when(gap(e.at))}</p><h1>${esc(tx(e.title))}</h1><p>${cap(loc(e.at,{weekday:'long',day:'numeric',month:'long'}))}, ${t.at} ${tm(e)}<br>${esc(tx(e.place)||ADDR)}</p><div class="acts">${url(e.link)?`<a class="b go" target="_blank" rel="noopener" href="${esc(e.link)}">${t.join}</a>`:`<a class="b go" target="_blank" rel="noopener" href="${MAP}">${t.route}</a>`}<button class="b" id="demo">${t.demo}</button></div>`}
+function draw(){$('ylink').hidden=!calLv();const L=listAll(),e=L.find(x=>!x.long)||L[0],P=folks(),B=P.filter(p=>p.n<2);
+ if(e){const now=e.at<=new Date();$('next').innerHTML=`<p>${now?t.now:t.next+when(gap(e.at))}</p><h1>${esc(tx(e.title))}</h1><p>${e.long?bt(e.b):cap(loc(e.at,{weekday:'long',day:'numeric',month:'long'}))+', '+t.at+' '+tm(e)}<br>${e.b&&e.b.venue==='away'?t.y.venues.away:esc(tx(e.place)||ADDR)}</p><div class="acts">${url(e.link)?`<a class="b go" target="_blank" rel="noopener" href="${esc(e.link)}">${t.join}</a>`:`<a class="b go" target="_blank" rel="noopener" href="${MAP}">${t.route}</a>`}<button class="b" id="demo">${t.demo}</button></div>`}
  else $('next').innerHTML=`<h1>${t.noev}</h1><div class="acts"><button class="b go" data-add="event">${t.addev}</button></div>`;
  $('hb').innerHTML=!me?`<h2>${t.signT}</h2><p>${t.signN}</p><div class="acts"><button class="b go" data-sign>${t.sign}</button></div>`:B.length?`<h2>${t.congr}</h2>`+B.map(pRow).join(''):P[0]?`<h2>${t.nextbd}</h2>${pRow(P[0])}`:`<h2>${t.bdays}</h2><p class="s">${t.nobd}</p>`;
- $('soon').innerHTML=L.slice(1,4).map(evRow).join('')||`<p class="s">${t.nosoon}</p>`;
+ $('soon').innerHTML=L.filter(x=>x!==e).slice(0,3).map(evRow).join('')||`<p class="s">${t.nosoon}</p>`;
  $('evs').innerHTML=L.map(evRow).join('')||`<p>${t.firstev}</p>`;$('wk').innerHTML=S.event.filter(e=>e.kind==='g').sort((a,b)=>(+a.rep+6)%7-(+b.rep+6)%7||(a.time<b.time?-1:1)).map(e=>`<div class="row"><button data-ed="event:${esc(e.id)}"><span class="g2"><h3>${esc(tx(e.title))}</h3><span class="s">${t.week[+e.rep]||''} ${t.at} ${tm(e)}${tx(e.place)?', '+esc(tx(e.place)):''}</span></span></button></div>`).join('');$('ppl').innerHTML=P.map(pRow).join('')||`<p>${me?t.firstbd:t.needlog}</p>`;
  $('news').innerHTML=[...S.news].sort((a,b)=>b.ts-a.ts).map(n=>`<div class="row"><button ${ed()?`data-ed="news:${esc(n.id)}"`:'disabled style="cursor:default"'}><span class="g2"><h3>${esc(tx(n.title))}</h3><p>${esc(tx(n.text))}</p><span class="s">${loc(new Date(n.ts),{day:'numeric',month:'long'})}</span></span></button></div>`).join('')||`<p class="s">${me?t.nonews:t.needlog}</p>`}
 // ---------- Церковь и операторы ----------
@@ -125,7 +148,7 @@ const PO=['hall','stream','video','slides','mic'],lab=(p,d)=>d==='4'&&p==='mic'?
 let who=get('church-duty-me')||'';
 const dayName=d=>cap(loc(new Date(2026,10,d==='0'?1:5),{weekday:'long'}));
 const nextDuty=()=>{if(!who||rank()<2)return null;const best=[];
- for(const e of S.event.filter(e=>e.kind!=='g')){const at=start(e);if(!at)continue;for(let i=0;i<(e.rep===''?1:10);i++){const d=new Date(at);d.setDate(d.getDate()+7*i);const r=S.duty.find(x=>x.month===iso(d).slice(0,7)&&x.dow===String(d.getDay()));const p=r?PO.filter(k=>r.posts[k]===who):[];if(p.length){best.push({e,d,p,dow:r.dow});break}}}
+ for(const e of S.event.filter(e=>e.kind!=='g')){const at=start(e);if(!at)continue;for(let i=0;i<(e.rep===''?1:10);i++){const d=new Date(at);d.setDate(d.getDate()+7*i);if((e.skip||[]).includes(iso(d)))continue;const r=S.duty.find(x=>x.month===iso(d).slice(0,7)&&x.dow===String(d.getDay()));const p=r?PO.filter(k=>r.posts[k]===who):[];if(p.length){best.push({e,d,p,dow:r.dow});break}}}
  return best.sort((a,b)=>a.d-b.d)[0]};
 function drawDuty(){const rk=rank(),now=iso(new Date()).slice(0,7),D=S.duty.filter(x=>x.month>=now).sort((a,b)=>a.month+a.dow<b.month+b.dow?-1:1),M=[...new Set(D.map(x=>x.month))],names=[...new Set(S.duty.flatMap(x=>Object.values(x.posts)))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'uk')),n=nextDuty();
  $('mine').hidden=!n;if(n)$('mine').innerHTML=`<h2>${t.mineT}</h2><p style="font-size:20px;font-weight:700;margin-top:4px">${n.p.map(k=>lab(k,n.dow)).join(', ')}</p><p>${cap(loc(n.d,{weekday:'long',day:'numeric',month:'long'}))}, ${t.at} ${esc(n.e.time)}</p>`;
@@ -133,12 +156,68 @@ function drawDuty(){const rk=rank(),now=iso(new Date()).slice(0,7),D=S.duty.filt
 function drawTeam(){drawDuty();const rk=rank(),up=S.plan.filter(x=>+planAt(x)+72e5>Date.now()).sort((a,b)=>planAt(a)-planAt(b)),e=list()[0],ck=e?'church-chk-'+iso(e.at)+e.time:'',done=(get(ck)||'').split(',');
  $('ch1').textContent=t.church;
  $('me').innerHTML=me?`<h2>${t.hello}${esc(me.name)}</h2><p class="s">${t.role[me.role]}</p><p role="status" id="mest"></p><div class="acts"><button class="b" data-leave>${t.leave}</button></div>`:`<h2>${t.signT}</h2><p>${t.signN}</p><div class="acts"><button class="b go" data-sign>${t.sign}</button></div>`;
- $('cts').innerHTML=(rk>1?ct('team','#team',t.team,t.teamS):'')+(rk>3?ct('ppl','#users',t.users,t.usersS):'')+ct('pin',MAP,t.addr,ADDR)+ct('cal',calUrl(),t.cal,t.calS)+ct('yt','https://www.youtube.com/@echbkbeckum218',t.yt,t.ytS)+ct('tg','https://t.me/Kirche_UA',t.tg,t.tgS)+ct('tel','tel:+380770050104',t.tel,'+380 77 005 01 04');
+ $('cts').innerHTML=(rk>1?ct('team','#team',t.team,t.teamS):'')+(rk>3?ct('ppl','#users',t.users,t.usersS):'')+(calLv()?ct('cal','#year',t.yT,t.yS):'')+ct('pin',MAP,t.addr,ADDR)+ct('cal',calUrl(),t.cal,t.calS)+ct('yt','https://www.youtube.com/@echbkbeckum218',t.yt,t.ytS)+ct('tg','https://t.me/Kirche_UA',t.tg,t.tgS)+ct('tel','tel:+380770050104',t.tel,'+380 77 005 01 04');
  $('plan').innerHTML=rk<2?`<p>${t.needlog}</p>`:`<div class="hd"><h2>${t.planT}</h2><button class="b" data-add="plan">${t.add}</button></div>`+(up.map(x=>`<div class="pl"><h3>${esc(tx(x.title))}</h3><p class="s">${cap(loc(planAt(x),{weekday:'long',day:'numeric',month:'long'}))}, ${t.at} ${esc(x.time)}</p><dl>${[['lead',x.lead],['sing',x.sing],['usher',x.usher]].filter(r=>r[1]).map(([k,v])=>`<dt>${t[k]}</dt><dd>${esc(v)}</dd>`).join('')}${x.program?`<dt>${t.prog}</dt><dd style="white-space:pre-line">${esc(x.program)}</dd>`:''}</dl>${ed()?`<button class="link" data-ed="plan:${esc(x.id)}">${t.edit}</button>`:''}</div>`).join('')||`<p>${t.noplan}</p>`);
  $('chk').innerHTML=rk<2?'':`<h2 style="margin-bottom:8px">${t.chkT}</h2>`+(e?`<p class="s" style="margin-bottom:8px">${esc(tx(e.title))}, ${loc(e.at,{day:'numeric',month:'long'})}</p>`:'')+t.chk.map((c,i)=>`<label class="ck"><input type="checkbox" id="ck${i}" data-ck="${ck}"${done.includes(String(i))?' checked':''}><span>${c}</span></label>`).join('')+`<p class="s" style="margin-top:8px">${t.chkN}</p>`;
  $('edbox').hidden=rk<3;$('edit').textContent=ed()?t.off:t.on}
 let edOn=get('church-edit')==='1';const ed=()=>edOn&&rank()>2;
-const paint=()=>{document.body.classList.toggle('ed',ed());draw();drawTeam()},setEd=v=>{edOn=v;put('church-edit',v?'1':'0');paint()};
+const paint=()=>{document.body.classList.toggle('ed',ed());draw();drawTeam();drawYear()},setEd=v=>{edOn=v;put('church-edit',v?'1':'0');paint()};
+
+// ---------- Календарь года ----------
+const KS=['feast','study','guests','youth','family','other'];
+const Y={y:new Date().getMonth()>10&&new Date().getDate()>14?new Date().getFullYear()+1:new Date().getFullYear(),m:new Date().getMonth(),v:'year',g:false};
+if(Y.y>new Date().getFullYear())Y.m=0;
+// каникулы NRW: Ferienordnung Schulministerium NRW, до 2029 года
+const SCH=['2026-12-23/2027-01-06','2027-03-22/2027-04-03','2027-05-18/2027-05-18','2027-07-19/2027-08-31','2027-10-23/2027-11-06','2027-12-24/2028-01-08','2028-04-10/2028-04-22','2028-07-10/2028-08-22','2028-10-23/2028-11-04','2028-12-21/2029-01-05','2029-03-26/2029-04-07','2029-05-22/2029-05-22','2029-07-02/2029-08-14','2029-10-15/2029-10-27'].map(x=>x.split('/'));
+const inSch=d=>SCH.some(([a,b])=>d>=a&&d<=b);
+const HC={},holi=y=>{if(HC[y])return HC[y];const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114,E=n=>iso(new Date(y,Math.floor(q/31)-1,q%31+1+n));
+ return HC[y]=Object.fromEntries([y+'-01-01',E(-2),E(0),E(1),y+'-05-01',E(39),E(49),E(50),E(60),y+'-10-03',y+'-11-01',y+'-12-25',y+'-12-26'].map((x,n)=>[x,n]))};
+const onDay=(e,ds,dow)=>e.rep===''?e.date===ds:+e.rep===dow&&ds>=(e.from||'2026-12-01');
+// собрания из расписания на дату; отменённые помечены off
+const regs=(ds,grp)=>{const w=YMD(ds).getDay();return S.event.filter(e=>(grp||e.kind!=='g')&&onDay(e,ds,w)).map(e=>({e,off:(e.skip||[]).includes(ds)})).sort((a,b)=>a.e.time<b.e.time?-1:1)};
+const books=ds=>S.book.filter(b=>b.d1<=ds&&b.d2>=ds).sort((a,b)=>a.d1===b.d1?(a.t1<b.t1?-1:1):a.d1<b.d1?-1:1);
+const next=ds=>{const d=YMD(ds);d.setDate(d.getDate()+1);return iso(d)},nd=b=>Math.round((Date.UTC(...b.d2.split('-').map((x,i)=>i===1?x-1:+x))-Date.UTC(...b.d1.split('-').map((x,i)=>i===1?x-1:+x)))/DAY)+1;
+const dayRow=(ds,wall)=>{const d=YMD(ds),h=holi(d.getFullYear())[ds],n=nd;
+ return`<div class="yd${inSch(ds)?' sch':''}${d.getDay()===0||h!==undefined?' sun':''}${ds===iso(new Date())?' td':''}"><span class="n"><b>${p2(d.getDate())}</b> ${loc(d,{weekday:'short'})}</span><div class="it">${books(ds).map(b=>{const k=n(b),i=k>1?nd({d1:b.d1,d2:ds}):0;return`<button class="k ${b.kind}${b.status==='maybe'?' maybe':''}" data-bk="${esc(b.id)}">${b.t1&&b.d1===ds?esc(b.t1)+' ':''}${esc(tx(b.title))}${b.status==='maybe'?' ?':''}${k>1&&!wall?` (${i} ${t.y.of} ${k})`:''}</button>`}).join('')}${h!==undefined?`<span class="hn">${t.hol[h]}</span>`:''}${regs(ds,Y.g).map(({e,off})=>`<button class="rg${off?' off':''}" data-occ="${esc(e.id)}|${ds}">${esc(e.time)}${wall?'':' '+esc(tx(e.title))}</button>`).join('')}</div>${calLv()>1?`<button class="pl1" data-nb="${ds}" aria-label="${t.y.add}, ${wh(d)}">+</button>`:''}</div>`};
+const mDays=(y,m)=>Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>y+'-'+p2(m+1)+'-'+p2(i+1)),mName=(y,m,o)=>cap(loc(new Date(y,m,1),{month:'long',...o}));
+const wide=matchMedia('(min-width:1100px)');wide.addEventListener&&wide.addEventListener('change',()=>drawYear());
+function drawYear(){if($('year').hidden)return;const o=$('yr');if(!calLv()){o.innerHTML=`<a class="link" href="#events">${t.back}</a><h1>${t.yT}</h1><p style="margin-top:12px">${me?t.y.no:t.needlog}</p>`;return}
+ const yr=Y.v==='year',nm=yr?String(Y.y):mName(Y.y,Y.m,{month:'short',year:'numeric'}),M=Array.from({length:12},(_,i)=>i);
+ const mini=m=>{const D=mDays(Y.y,m),f=(YMD(D[0]).getDay()+6)%7,today=iso(new Date());return`<button data-ym="${m}"><h3>${mName(Y.y,m)}</h3><div class="mg">${'<i></i>'.repeat(f)}${D.map((ds,i)=>{const b=books(ds),x=b.find(q=>q.status==='ok')||b[0];return`<i class="${x?'k '+x.kind+(x.status==='maybe'?' maybe ':' '):''}${inSch(ds)?'sch ':''}${(f+i)%7===6||holi(Y.y)[ds]!==undefined?'sun ':''}${ds===today?'td':''}">${i+1}</i>`}).join('')}</div></button>`};
+ const L=S.book.filter(b=>b.d1<=Y.y+'-12-31'&&b.d2>=Y.y+'-01-01').sort((a,b)=>a.d1<b.d1?-1:1);
+ o.innerHTML=`<a class="link" href="#events">${t.back}</a><h1>${t.yT}</h1><div class="yb"><div class="nv"><button data-yn="-1" aria-label="−1">‹</button><b>${nm}</b><button data-yn="1" aria-label="+1">›</button></div><div class="sg"><button data-yv="year" aria-pressed="${yr}">${t.y.year}</button><button data-yv="month" aria-pressed="${!yr}">${t.y.month}</button></div>${calLv()>1?`<button class="b go" data-nb="">${t.y.add}</button>`:''}</div>`
+ +(yr?(wide.matches?[0,6].map(h=>`<div class="wall">${M.slice(h,h+6).map(m=>`<div><h3 style="margin-bottom:6px">${mName(Y.y,m)}</h3><div class="dl">${mDays(Y.y,m).map(d=>dayRow(d,1)).join('')}</div></div>`).join('')}</div>`).join(''):`<div class="ym">${M.map(mini).join('')}</div>`):`<div class="dl">${mDays(Y.y,Y.m).map(d=>dayRow(d)).join('')}</div>`)
+ +`<div class="lg2">${KS.map(k=>`<span><i class="k ${k}"></i>${t.y.kinds[k]}</span>`).join('')}<span><i class="k maybe"></i>${t.y.maybe}</span><span><i style="background:#f2c200"></i>${t.y.sch}</span></div>`
+ +(yr&&!wide.matches?'':`<label class="ck" style="border:0"><input type="checkbox" id="ygrp"${Y.g?' checked':''}><span style="color:inherit;text-decoration:none">${t.y.grp}</span></label>`)
+ +(yr?`<h2 class="sec">${t.y.all}</h2>`+(L.map(b=>`<div class="row"><button data-bk="${esc(b.id)}">${box(YMD(b.d1))}<span class="g2"><h3>${esc(tx(b.title))}</h3><span class="s">${esc(b.d1===b.d2?cap(wh(YMD(b.d1)))+', '+bt(b):cap(bt(b)))}${b.status==='maybe'?', '+t.y.maybe.toLowerCase():''}</span></span></button></div>`).join('')||`<p class="s">${t.y.none}</p>`):'')}
+function binfo(id){const b=S.book.find(x=>x.id===id);if(!b)return;const f=(d,x)=>cap(loc(YMD(d),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+(x?', '+x:''),n=nd(b);
+ const len=b.t1&&n===1?(m=>Math.floor(m/60)+':'+p2(m%60))((be(b)-bs(b))/6e4):n+' '+t.y.days;
+ $('frm').innerHTML=`<h2>${esc(tx(b.title))}</h2><dl class="dtl">${[[t.y.start,f(b.d1,b.t1)],[t.y.end,f(b.d2,b.t2)],[t.y.len,(b.t1?'':t.y.day+', ')+len],[t.y.venue,t.y.venues[b.venue]],[t.y.kind,t.y.kinds[b.kind]],[t.y.status,t.y.stats[b.status]],[t.y.resp,b.resp],[t.y.note,b.note],calLv()?[t.y.vis,b.pub?t.y.visAll:t.y.visCal]:['','']].filter(r=>r[1]).map(([a,c])=>`<dt>${a}</dt><dd style="white-space:pre-line">${esc(c)}</dd>`).join('')}</dl><div class="acts">${calLv()>1?`<button type="button" class="b go" data-be="${esc(id)}">${t.edit}</button>`:''}<button type="button" class="b" data-x>${t.close}</button></div>`;if(!$('dlg').open)$('dlg').showModal()}
+function bform(id,ds){const b=S.book.find(x=>x.id===id)||{title:'',d1:ds||iso(plus(7)),d2:ds||iso(plus(7)),t1:'10:00',t2:'12:00',kind:'other',venue:'house',status:'ok',pub:false};cur={k:'book',id};
+ const sel=(n,O,v)=>`<label>${t.y[n]}<select id="b-${n}" name="${n}">${Object.entries(O).map(([k,x])=>`<option value="${k}"${k===v?' selected':''}>${x}</option>`).join('')}</select></label>`,ck=(n,v,h)=>`<label class="ck" style="border:0;margin-top:10px"><input type="checkbox" id="b-${n}" name="${n}"${v?' checked':''}><span style="color:inherit;text-decoration:none">${t.y[n]}${h?`<br><span class="s">${h}</span>`:''}</span></label>`,inp=(n,ty,v,r)=>`<label id="bl-${n}">${t.y[n]}<input id="b-${n}" name="${n}" type="${ty}" ${r?'required':''} value="${esc(v)}"></label>`;
+ $('frm').innerHTML=`<h2>${id?t.y.edit:t.y.add}</h2>${inp('title','text',tx(b.title),1)}${ck('day',!b.t1)}<div class="g22"><label>${t.y.from}<input id="b-d1" name="d1" type="date" required value="${b.d1}"></label>${inp('t1','time',b.t1||'10:00')}<label>${t.y.to}<input id="b-d2" name="d2" type="date" required value="${b.d2}"></label>${inp('t2','time',b.t2||'12:00')}</div>${sel('venue',t.y.venues,b.venue)}<div id="clash" role="status"></div>${sel('kind',t.y.kinds,b.kind)}${sel('status',t.y.stats,b.status)}${inp('resp','text',b.resp)}<label>${t.y.note}<textarea id="b-note" name="note" style="min-height:80px">${esc(b.note)}</textarea></label>${ck('pub',b.pub,t.y.pubH)}<p role="status" id="fst" style="margin-top:12px;font-weight:600"></p><div class="acts"><button class="b go">${t.save}</button><button type="button" class="b" data-x>${t.cancel}</button>${id?`<button type="button" class="b del" data-del>${t.del}</button>`:''}</div>`;
+ bsync();if(!$('dlg').open)$('dlg').showModal()}
+const bval=()=>{const v=Object.fromEntries(new FormData($('frm')));return{...v,t1:v.day?'':v.t1,t2:v.day?'':v.t2}};
+// что уже стоит на это время: hard нельзя (дом занят), soft можно после проверки
+function clash(r,id){const a=bs(r),z=be(r),hard=[],soft=[];for(const b of S.book)if(b.id!==id&&bs(b)<z&&be(b)>a)(b.venue==='house'&&r.venue==='house'?hard:soft).push(tx(b.title)+' ('+(b.d1===b.d2?wh(YMD(b.d1))+', ':'')+bt(b)+(b.status==='maybe'?', '+t.y.maybe.toLowerCase():'')+')');
+ if(r.venue==='house')for(let d=r.d1,i=0;d<=r.d2&&i<61;d=next(d),i++)for(const {e,off} of regs(d,true)){if(off||e.id===r.ev)continue;const at=hm(YMD(d),e.time);if(at<z&&endOf({...e,at})>a)soft.push(tx(e.title)+' ('+wh(at)+', '+tm(e)+')')}
+ return{hard,soft}}
+const bbad=v=>!v.d1||!v.d2||(!v.day&&(!v.t1||!v.t2))||be(v)<=bs(v)?t.y.back:nd(v)>61?t.y.long:'';
+function bsync(ev){const g=n=>$('b-'+n);if(!g('d1'))return;const day=g('day').checked,i=ev&&ev.target.id;
+ for(const n of['t1','t2']){$('bl-'+n).style.visibility=day?'hidden':'';g(n).disabled=day}
+ if(i==='b-d1'&&g('d1').value&&(!g('d2').value||g('d2').value<g('d1').value||cur.d1===g('d2').value))g('d2').value=g('d1').value;
+ if(i==='b-t1'&&g('t1').value&&g('d1').value===g('d2').value&&(!g('t2').value||g('t2').value<=g('t1').value)){const [h,m]=g('t1').value.split(':');g('t2').value=+h>21?'23:59':p2(+h+2)+':'+m}
+ cur.d1=g('d1').value;cur.ok='';const v=bval(),c=$('clash'),bad=bbad(v);if(bad){c.className='bad';c.textContent=bad;return}
+ const {hard,soft}=clash(v,cur.id),li=x=>x.slice(0,6).map(q=>`<small>${esc(q)}</small>`).join('')+(x.length>6?`<small>+${x.length-6}</small>`:'');
+ c.className=hard.length?'bad':soft.length?'':'free';c.innerHTML=hard.length?t.y.busy+li(hard):soft.length?t.y.soft+li(soft)+`<small style="margin-top:4px">${t.y.softN}</small>`:t.y.free}
+async function saveBook(id,v){const r=bval(),bad=bbad(r);if(bad)return bad;const c=clash(r,id);if(c.hard.length)return t.y.busy+' '+c.hard[0];
+ const key=c.soft.join();if(key&&cur.ok!==key){cur.ok=key;return t.y.softQ}
+ const o=S.book.find(x=>x.id===id),n=x=>x||null,title=o&&typeof o.title==='object'?(r.title===tx(o.title)?o.title:{...o.title,[lang]:r.title}):r.title;
+ const row={title,d1:r.d1,d2:r.d2,t1:n(r.t1),t2:n(r.t2),kind:r.kind,venue:r.venue,status:r.status,resp:n(r.resp.trim()),note:n(r.note.trim()),pub:!!r.pub};
+ const q=await(id?sb.from('bookings').update(row).eq('id',id):sb.from('bookings').insert(row)).select('id');
+ if(q.error){if(q.error.code==='23P01'){await load();return t.y.late}return why(q.error)}if(!q.data.length)return t.e.right;
+ Y.y=+r.d1.slice(0,4);Y.m=+r.d1.slice(5,7)-1;await load();return''}
+const skip=(id,ds)=>run(async()=>{const e=S.event.find(x=>x.id===id),k=e.skip||[],q=await sb.from('events').update({skip:k.includes(ds)?k.filter(x=>x!==ds):[...k,ds]}).eq('id',id).select('id');if(q.error)return why(q.error);if(!q.data.length)return t.e.right;await load();return''});
 
 // ---------- Вход, люди и приглашения ----------
 const why=e=>!e?t.e.net:/last_admin/.test(e.message)?t.lastAdm:e.code==='42501'||/forbidden|row-level/.test(e.message)?t.e.right:t.e.net;
@@ -148,18 +227,21 @@ async function signIn(v){if(!sb)return t.e.net;let {data:{session}}=await sb.aut
  const {data,error}=await sb.rpc('redeem_invite',{p_code:v.code,p_name:v.name});if(error)return t.e.net;if(data!=='ok')return t.e[data]||t.e.net;
  try{navigator.storage.persist()}catch{}await load();return''}
 async function leave(){const {error}=await sb.from('members').delete().eq('user_id',me.user_id);if(error){$('mest').textContent=why(error);return}
- await sb.auth.signOut();me=null;S.news=[];S.person=[];S.plan=[];S.duty=[];S.event=S.event.map(e=>({...e,link:''}));keep();paint();load()}
+ await sb.auth.signOut();me=null;S.news=[];S.person=[];S.plan=[];S.duty=[];S.book=[];S.event=S.event.map(e=>({...e,link:''}));keep();paint();load()}
 let made='';
 async function drawUsers(msg){if(rank()<4){$('ulist').innerHTML=`<p>${t.needlog}</p>`;$('uinv').innerHTML='';return}
- const {data,error}=await sb.from('members').select('user_id,name,role').order('name');const opt=r=>Object.keys(R).map(k=>`<option value="${k}"${k===r?' selected':''}>${t.role[k]}</option>`).join('');
- $('ulist').innerHTML=`<p class="s">${t.roleN}</p><p role="status" style="font-weight:600">${msg||(error?why(error):'')}</p>`+(data||[]).map((m,i)=>`<div class="pl"><h3>${esc(m.name)}</h3><div style="display:flex;gap:10px;align-items:center;margin-top:6px"><select id="ur${i}" data-role="${esc(m.user_id)}" aria-label="${t.invRole}" style="margin:0">${opt(m.role)}</select>${m.user_id===me.user_id?'':`<button class="b" style="color:var(--del)" data-rm="${esc(m.user_id)}">${t.remove}</button>`}</div></div>`).join('');
- $('uinv').innerHTML=`<div class="bd"><h2>${t.invT}</h2><label for="iv-r">${t.invRole}</label><select id="iv-r">${opt('member')}</select><label for="iv-n">${t.invUses}</label><select id="iv-n">${[1,5,10,30,100].map(n=>`<option>${n}</option>`).join('')}</select><p class="s" style="margin-top:8px">${t.invOne}</p><div class="acts"><button class="b go" data-inv>${t.invGo}</button></div><div id="ivo" role="status"></div></div>`;showMade()}
+ const {data,error}=await sb.from('members').select('user_id,name,role,cal').order('name');const opt=r=>Object.keys(R).map(k=>`<option value="${k}"${k===r?' selected':''}>${t.role[k]}</option>`).join('');
+ const co=v=>Object.entries(t.y.accs).map(([k,x])=>`<option value="${k}"${k===v?' selected':''}>${x}</option>`).join('');
+ $('ulist').innerHTML=`<p class="s">${t.roleN}</p><p role="status" style="font-weight:600">${msg||(error?why(error):'')}</p>`+(data||[]).map((m,i)=>`<div class="pl"><h3>${esc(m.name)}</h3><div style="display:flex;gap:10px;align-items:center;margin-top:6px"><select id="ur${i}" data-role="${esc(m.user_id)}" aria-label="${t.invRole}" style="margin:0">${opt(m.role)}</select>${m.user_id===me.user_id?'':`<button class="b" style="color:var(--del)" data-rm="${esc(m.user_id)}">${t.remove}</button>`}</div>${R[m.role]>2?`<p class="s" style="margin-top:6px">${t.y.accR}</p>`:`<label for="uc${i}" style="margin-top:10px">${t.y.acc}</label><select id="uc${i}" data-cal="${esc(m.user_id)}">${co(m.cal)}</select>`}</div>`).join('');
+ $('uinv').innerHTML=`<div class="bd"><h2>${t.invT}</h2><label for="iv-r">${t.invRole}</label><select id="iv-r">${opt('member')}</select><label for="iv-n">${t.invUses}</label><select id="iv-n">${[1,5,10,30,100].map(n=>`<option>${n}</option>`).join('')}</select><label for="iv-c">${t.y.acc}</label><select id="iv-c">${co('none')}</select><p class="s" style="margin-top:8px">${t.invOne}</p><div class="acts"><button class="b go" data-inv>${t.invGo}</button></div><div id="ivo" role="status"></div></div>`;showMade()}
 const showMade=()=>{if(made&&$('ivo'))$('ivo').innerHTML=`<p style="margin-top:16px">${t.invOk}</p><p style="font-size:28px;font-weight:700">${esc(made)}</p><textarea id="f-hi" readonly aria-label="${t.invT}">${esc(t.invMsg(made))}</textarea><p class="s" id="cp"></p><div class="acts"><button class="b" data-copy>${t.copy}</button></div>`};
 document.addEventListener('change',async ev=>{const x=ev.target;if(x.id==='dme'){who=x.value;put('church-duty-me',who);drawDuty()}if(x.dataset.ck)put(x.dataset.ck,[...document.querySelectorAll('[data-ck]')].map((c,i)=>c.checked?i:'').filter(v=>v!=='').join(','));
- if(x.id==='iv-r'){const one=R[x.value]>2;$('iv-n').disabled=one;if(one)$('iv-n').value='1'}
+ if(x.id==='iv-r'){const one=R[x.value]>2;$('iv-n').disabled=$('iv-c').disabled=one;if(one)$('iv-n').value='1'}
+ if(x.id==='ygrp'){Y.g=x.checked;drawYear()}
+ if(x.dataset.cal){const {data,error}=await sb.from('members').update({cal:x.value}).eq('user_id',x.dataset.cal).select('user_id');drawUsers(error||!data.length?why(error||{code:'42501'}):'')}
  if(x.dataset.role){const {data,error}=await sb.from('members').update({role:x.value}).eq('user_id',x.dataset.role).select('user_id');await load();drawUsers(error||!data.length?why(error||{code:'42501'}):'')}});
-function info(id){const e=S.event.find(x=>x.id===id);if(!e)return;const at=start(e);
- $('frm').innerHTML=`<h2>${esc(tx(e.title))}</h2><p style="margin-top:8px">${e.kind==='g'?t.week[+e.rep]:cap(loc(at,{weekday:'long',day:'numeric',month:'long'}))} ${t.at} ${tm(e)}</p>${tx(e.place)?`<p>${esc(tx(e.place))}</p>`:''}<p class="s">${ADDR}</p><div class="acts">${url(e.link)?`<a class="b go" target="_blank" rel="noopener" href="${esc(e.link)}">${t.join}</a>`:''}<a class="b${url(e.link)?'':' go'}" target="_blank" rel="noopener" href="${MAP}">${t.route}</a>${ed()?`<button type="button" class="b" data-form="event:${esc(id)}">${t.edit}</button>`:''}<button type="button" class="b" data-x>${t.close}</button></div>`;if(!$('dlg').open)$('dlg').showModal()}
+function info(id,ds){if(id.startsWith('bk~'))return binfo(id.slice(3));const e=S.event.find(x=>x.id===id);if(!e)return;const at=ds?hm(YMD(ds),e.time):start(e),off=ds&&(e.skip||[]).includes(ds);
+ $('frm').innerHTML=`<h2>${esc(tx(e.title))}</h2><p style="margin-top:8px">${off?t.y.off+': ':''}${e.kind==='g'&&!ds?t.week[+e.rep]:cap(loc(at,{weekday:'long',day:'numeric',month:'long'}))} ${t.at} ${tm(e)}</p>${tx(e.place)?`<p>${esc(tx(e.place))}</p>`:''}<p class="s">${ADDR}</p><p role="status" id="fst" style="font-weight:600"></p><div class="acts">${url(e.link)?`<a class="b go" target="_blank" rel="noopener" href="${esc(e.link)}">${t.join}</a>`:''}<a class="b${url(e.link)?'':' go'}" target="_blank" rel="noopener" href="${MAP}">${t.route}</a>${ed()?`<button type="button" class="b" data-form="event:${esc(id)}">${t.edit}</button>`:''}${ds&&rank()>2?`<button type="button" class="b" data-skip="${esc(id)}|${ds}">${off?t.y.restore:t.y.cancel}</button>`:''}<button type="button" class="b" data-x>${t.close}</button></div>`;if(!$('dlg').open)$('dlg').showModal()}
 let inst=null;const drawInst=()=>{const b=$('inst');b.hidden=!inst;if(inst)b.innerHTML=`<h2>${t.inst}</h2>`+(inst==='ios'?`<p>${t.instI}</p>`:`<div class="acts"><button class="b go" data-ins>${t.instB}</button></div>`)};
 function setLang(l){lang=l;t=T[l];put('church-lang',l);document.documentElement.lang=l;document.title=$('cname').textContent=t.church;$('apptitle').content=t.icon;
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t[e.dataset.t];for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===l);
@@ -177,20 +259,21 @@ function form(k,id){const o=id&&S[k].find(x=>x.id===id),v={...D[k](),...o};cur={
  $('frm').innerHTML=`<h2>${t.f[k][id?1:0]}</h2>`+F[k].map(([n,l,ty,r,op])=>{const x=tx(v[n]);return`<label id="l-${n}">${t.f[l]||t[l]}${ty==='sel'?`<select id="f-${n}" name="${n}">${op().map(([a,b])=>`<option value="${a}"${a===x?' selected':''}>${b}</option>`).join('')}</select>`:ty==='area'?`<textarea id="f-${n}" name="${n}">${esc(x)}</textarea>`:`<input id="f-${n}" name="${n}" type="${ty}" ${r?'required':''} value="${esc(x)}"${ty==='url'?' pattern="https://.+"':''}>`}</label>`}).join('')+`<p role="status" id="fst" style="margin-top:12px;font-weight:600"></p><div class="acts"><button class="b go">${t.save}</button><button type="button" class="b" data-x>${t.cancel}</button>${id?`<button type="button" class="b del" data-del>${t.del}</button>`:''}</div>`;
  sync();if(!$('dlg').open)$('dlg').showModal()}
 const sync=()=>{const r=$('f-rep');if(r){$('l-date').hidden=r.value!=='';$('f-date').disabled=r.value!==''}};
-$('frm').addEventListener('change',sync);
-const TB={event:'events',news:'news',person:'birthdays',plan:'plans',duty:'duties'};
+$('frm').addEventListener('change',ev=>{sync();bsync(ev)});
+const TB={event:'events',news:'news',person:'birthdays',plan:'plans',duty:'duties',book:'bookings'};
 async function store(k,id,v){const o=id&&S[k].find(x=>x.id===id),n=x=>x===''||x===undefined?null:x;
  // переводы на других языках остаются, меняется только текущий язык
  if(o)for(const f of['title','place','text'])if(v[f]&&o[f]&&typeof o[f]==='object')v[f]=v[f]===tx(o[f])?o[f]:{...o[f],[lang]:v[f]};
  const row=k==='event'?{kind:v.kind,rep:v.rep,date:v.rep===''?v.date:null,from_date:v.rep===''?null:n(o&&o.from),time:v.time,end_time:n(v.end),title:v.title,place:n(v.place),rem:v.rem}
  :k==='news'?{title:v.title,body:n(v.text)}:k==='duty'?{month:v.month,dow:v.dow,posts:Object.fromEntries(PO.filter(p=>v[p]&&v[p].trim()).map(p=>[p,v[p].trim()]))}:k==='plan'?{date:v.date,time:v.time,title:v.title,lead:n(v.lead),sing:n(v.sing),usher:n(v.usher),program:n(v.program)}
  :{name:v.name,md:v.mm+'-'+p2(Math.min(+v.dd,new Date(2024,+v.mm,0).getDate()))};
+ if(k==='event'&&v.rep===''){const r={d1:v.date,d2:v.date,t1:v.time,t2:v.end>v.time?v.end:p2(Math.min(23,+v.time.slice(0,2)+2))+v.time.slice(2),venue:'house',ev:id},h=clash(r,'').hard.join('; ');if(h&&cur.ok!==h){cur.ok=h;return t.y.busy+' '+h+'. '+t.y.softQ}}
  const T=sb.from(TB[k]),r=await(id?T.update(row).eq('id',id):k==='duty'?T.upsert(row,{onConflict:'month,dow'}):T.insert(row)).select('id');if(r.error)return why(r.error);if(!r.data.length)return t.e.right;
  if(k==='event'){const eid=r.data[0].id,l=sb.from('event_links'),z=v.link?await l.upsert({event_id:eid,url:v.link}):o&&o.link?await l.delete().eq('event_id',eid):{};if(z.error){cur&&(cur.id=eid);return why(z.error)}}
  await load();return''}
 async function run(fn){const b=$('frm').querySelectorAll('button'),m=cur;b.forEach(x=>x.disabled=true);$('fst').textContent=t.wait;let r;try{r=await fn()}catch{r=t.e.net}
  if(cur!==m)return;b.forEach(x=>x.disabled=false);if(r)$('fst').textContent=r;else $('dlg').close()}
-$('frm').addEventListener('submit',ev=>{ev.preventDefault();if(!cur)return;const v=Object.fromEntries(new FormData($('frm'))),{k,id}=cur;if(k==='sign')run(()=>signIn(v));else if(F[k])run(()=>store(k,id,v))});
+$('frm').addEventListener('submit',ev=>{ev.preventDefault();if(!cur)return;const v=Object.fromEntries(new FormData($('frm'))),{k,id}=cur;if(k==='sign')run(()=>signIn(v));else if(k==='book')run(()=>saveBook(id,v));else if(F[k])run(()=>store(k,id,v))});
 $('dlg').addEventListener('close',()=>cur=null);
 function greet(id){const p=S.person.find(x=>x.id===id);if(!p)return;
  $('frm').innerHTML=`<h2>${t.hiT}${esc(tx(p.name))}</h2><label>${t.hiL}<textarea id="f-hi">${esc(t.wish(tx(p.name).split(' ')[0]))}</textarea></label><p class="s" id="cp" role="status" style="margin-top:8px">${t.hiH}</p><div class="acts"><button type="button" class="b go" data-copy>${t.copy}</button><button type="button" class="b" data-x>${t.close}</button></div>`;$('dlg').showModal()}
@@ -199,9 +282,13 @@ let pt;function push(){const e=list()[0];if(!e)return;
 document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(!b)return;const d=b.dataset;
  if(d.lang)setLang(d.lang);else if(b.id==='demo')push();else if('px'in d)$('push').hidden=true;
  else if('sign'in d)signForm();
+ else if(d.bk)binfo(d.bk);else if(d.be)bform(d.be);else if('nb'in d)bform('',d.nb||(Y.v==='month'&&iso(new Date()).slice(0,7)!==Y.y+'-'+p2(Y.m+1)?Y.y+'-'+p2(Y.m+1)+'-01':''));
+ else if(d.occ){const [i,x]=d.occ.split('|');info(i,x)}else if(d.skip){const [i,x]=d.skip.split('|');skip(i,x)}
+ else if(d.ym){Y.m=+d.ym;Y.v='month';drawYear();$('main').scrollTop=0}else if(d.yv){Y.v=d.yv;drawYear()}
+ else if(d.yn){if(Y.v==='year')Y.y+=+d.yn;else{const x=new Date(Y.y,Y.m+ +d.yn,1);Y.y=x.getFullYear();Y.m=x.getMonth()}Y.y=Math.max(2026,Math.min(2040,Y.y));drawYear()}
  else if('leave'in d){if(d.sure)leave();else{d.sure=1;b.textContent=t.sureLeave}}
  else if(d.rm){if(d.sure)sb.from('members').delete().eq('user_id',d.rm).then(({error})=>drawUsers(error?why(error):''));else{d.sure=1;b.textContent=t.sure}}
- else if('inv'in d){b.disabled=true;sb.rpc('create_invite',{p_role:$('iv-r').value,p_uses:+$('iv-n').value,p_days:14}).then(({data,error})=>{b.disabled=false;if(error)$('ivo').textContent=why(error);else{made=data;showMade()}})}
+ else if('inv'in d){b.disabled=true;sb.rpc('create_invite',{p_role:$('iv-r').value,p_uses:+$('iv-n').value,p_days:14,p_cal:$('iv-c').disabled?'none':$('iv-c').value}).then(({data,error})=>{b.disabled=false;if(error)$('ivo').textContent=why(error);else{made=data;showMade()}})}
  else if(d.add)form(d.add);else if(d.ed){const i=d.ed.indexOf(':'),k=d.ed.slice(0,i),id=d.ed.slice(i+1);if(k==='event')info(id);else if(ed())form(k,id);else if(k==='person')greet(id)}
  else if(d.form)form('event',d.form.slice(6));else if(b.id==='edit')setEd(!edOn)
  else if(d.hi)greet(d.hi);else if('x'in d)$('dlg').close();
@@ -211,7 +298,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(
  else if(d.big){ev.preventDefault();$('frm').innerHTML=`<img alt="${t.phalt}" style="width:100%;border-radius:12px" src="${d.big}"><div class="acts"><button type="button" class="b" data-x>${t.close}</button></div>`;$('dlg').showModal()}
  else if('ins'in d&&inst){inst.prompt();inst=null;drawInst()}});
 $('pw').addEventListener('change',ev=>{if(ev.target.id!=='file')return;for(const f of ev.target.files)albums[alb].f.unshift({u:URL.createObjectURL(f),v:f.type.startsWith('video')});drawPh()});
-const route=()=>{const h=location.hash.slice(1),v=['home','events','people','photos','church','team','users'].includes(h)?h:'home';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+(v==='team'||v==='users'?'church':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('main').scrollTop=0;made='';if(v==='users')drawUsers()};
+const route=()=>{const h=location.hash.slice(1),v=['home','events','people','photos','church','team','users','year'].includes(h)?h:'home';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+(v==='team'||v==='users'?'church':v==='year'?'events':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('main').scrollTop=0;made='';if(v==='users')drawUsers();if(v==='year')drawYear()};
 addEventListener('hashchange',route);
 
 // ---------- Установка и обновления ----------

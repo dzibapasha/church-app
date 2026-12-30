@@ -26,7 +26,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:start}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body:not(.ed) [data-add]{display:none!important}
 h2.sec{margin:32px 0 8px}
-#events,#people,#photos,#church,#team,#users{padding-top:env(safe-area-inset-top,0px)}
+#events,#people,#photos,#church,#team,#users,#year{padding-top:env(safe-area-inset-top,0px)}
 </style></head><body>
 <style>
 main{flex:1;overflow-y:auto;overflow-x:hidden}
@@ -78,9 +78,9 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
  <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="mine" hidden></div><div class="bd" id="hb"></div>
   <div class="two"><div><div class="hd"><h2 data-t="soon"></h2><a class="link" href="#events" data-t="all"></a></div><div id="soon"></div></div>
   <div><div class="hd"><h2 data-t="news"></h2><button class="b" data-add="news" data-t="add"></button></div><div id="news"></div></div></div>
-  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.5</p></div>
+  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.6</p></div>
 </section>
-<section id="events" hidden><div class="w"><div class="hd"><h1 data-t="events"></h1><button class="b go" data-add="event" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="evhint"></p><div id="evs"></div><h2 class="sec" data-t="weekly"></h2><div id="wk"></div></div></section>
+<section id="events" hidden><div class="w"><div class="hd"><h1 data-t="events"></h1><button class="b go" data-add="event" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="evhint"></p><a class="b go" id="ylink" href="#year" style="width:100%;margin-bottom:20px" hidden data-t="yT"></a><div id="evs"></div><h2 class="sec" data-t="weekly"></h2><div id="wk"></div></div></section>
 <section id="people" hidden><div class="w"><div class="hd"><h1 data-t="bdays"></h1><button class="b go" data-add="person" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="bdhint"></p><div id="ppl"></div></div></section>
 <style>
 .ct{display:flex;gap:14px;align-items:center;min-height:64px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;width:100%}
@@ -95,6 +95,36 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
 .ck input:checked+span{color:var(--soft);text-decoration:line-through}
 </style>
 <section id="church" hidden><div class="w"><h1 id="ch1"></h1><div class="bd" id="me" style="margin:16px 0"></div><div id="cts"></div></div></section>
+<style>
+#year .w{max-width:1500px}
+.yb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 16px}
+.yb .nv{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px}
+.yb .nv button{min-width:46px;min-height:44px;text-align:center;font-size:24px;line-height:1}.yb .nv b{min-width:4.2em;text-align:center;font-size:18px}
+.sg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.sg button{min-height:44px;padding:0 16px;font-weight:600}.sg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ym{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px 18px;align-items:start}
+.ym>button{display:block;width:100%}.ym h3{margin-bottom:4px}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;font-size:13px;text-align:center;line-height:24px}
+.mg i{font-style:normal;border-radius:5px;height:24px}.mg .sch{box-shadow:inset 0 -3px #f2c200}.mg .sun{color:var(--del);font-weight:600}
+.mg .td{outline:2px solid var(--ink)}.mg .k{color:#fff!important;font-weight:700}
+.k.feast{background:#b83a19}.k.study{background:#17508f}.k.guests{background:#7a5200}.k.youth{background:#0c6a5b}.k.family{background:#8a2f6b}.k.other{background:#4d5d72}
+.k.maybe{background:transparent!important;color:var(--ink)!important;outline:2px dashed var(--soft);outline-offset:-2px}
+.dl{border-top:1px solid var(--line)}
+.yd{display:flex;gap:8px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);padding:4px 0 4px 8px;border-inline-start:5px solid transparent}
+.yd.sch{border-inline-start-color:#f2c200}.yd.sun{background:var(--tint)}.yd.td .n b{background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 6px}
+.yd .n{flex:none;width:58px;font-size:14px;color:var(--soft)}.yd .n b{font-size:17px;color:var(--ink)}
+.yd .it{flex:1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:15px;line-height:1.25}
+.yd .k{color:#fff;border-radius:8px;padding:7px 10px;max-width:100%;overflow-wrap:anywhere}.yd .rg{color:var(--soft);padding:7px 0;overflow-wrap:anywhere}.yd .off{text-decoration:line-through}
+.yd .hn{font-size:13px;color:var(--del);font-weight:600}.yd .pl1{flex:none;width:44px;min-height:38px;text-align:center;font-size:22px;color:var(--soft)}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.wall .yd{min-height:30px;padding:1px 0 1px 5px;gap:4px}.wall .yd .n{width:46px;font-size:13px}.wall .yd .n b{font-size:14px}.wall .yd .it{flex-wrap:nowrap;overflow:hidden;gap:4px;font-size:13px}
+.wall .yd .k,.wall .yd .rg,.wall .yd .hn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 6px}.wall .yd .rg{padding:3px 0}.wall .yd .pl1{width:24px;min-height:28px;font-size:16px}
+.lg2{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0;font-size:14px}.lg2 span{display:flex;align-items:center;gap:6px}.lg2 i{width:18px;height:18px;border-radius:5px}
+.g22{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 12px}
+#clash{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:600;border:1.5px solid var(--line)}#clash.bad{border-color:#c9401c;color:var(--del)}#clash.free{border-color:#0c6a5b}
+#clash small{display:block;font-weight:400;font-size:14px;color:var(--ink)}
+.dtl{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:6px 12px;margin:14px 0 0}.dtl dt{color:var(--soft)}.dtl dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+</style>
+<section id="year" hidden><div class="w" id="yr"></div></section>
 <section id="users" hidden><div class="w"><a class="link" href="#church" data-t="back"></a><h1 data-t="users"></h1><div class="two" style="margin-top:16px"><div id="ulist"></div><div id="uinv"></div></div></div></section>
 <section id="team" hidden><div class="w"><a class="link" href="#church" data-t="back"></a><h1 data-t="team"></h1><p class="s" style="margin:8px 0 16px" data-t="teamnote"></p><div id="duty" style="margin-bottom:32px"></div><div class="two"><div id="plan"></div><div id="chk"></div></div>
 <div id="edbox"><h2 class="sec" data-t="editT"></h2><p class="s" data-t="editN"></p><div class="acts"><button class="b" id="edit"></button></div></div></div></section>

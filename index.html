@@ -3,6 +3,14 @@
 <title>Церковь Beckum</title>
 <meta name="claude:search" content="Пробная версия приложения церкви в Бекуме: расписание богослужений, занятия недели, дни рождения, альбомы, контакты и раздел для операторов. Интерфейс на русском, украинском и немецком. Синее утреннее небо с белой часовней, вкладки внизу.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// iPad при возврате из другого приложения раздувает страницу. В установленном приложении масштаб закреплён, в браузере увеличивать можно
+(()=>{const m=document.querySelector('meta[name=viewport]'),base=m.content,app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;if(!app)return;
+const lock=base+',minimum-scale=1,maximum-scale=1';m.content=lock;
+const fix=()=>{const v=window.visualViewport;if(document.hidden||!v||Math.abs(v.scale-1)<.01)return;m.content=base+',minimum-scale=1,maximum-scale=1.001';requestAnimationFrame(()=>{m.content=lock;scrollTo(0,0)})};
+let T=[];const back=()=>{T.forEach(clearTimeout);T=[0,120,400,1000].map(t=>setTimeout(fix,t))};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)back()});addEventListener('pageshow',back);addEventListener('focus',back);if(window.visualViewport)visualViewport.addEventListener('resize',back)})();
+</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo-192.png"><link rel="apple-touch-icon" href="logo-180.png">
 <meta name="theme-color" content="#17508f"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" id="apptitle" content="ЦерковьBeckum">
@@ -13,8 +21,8 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1a2b;--ink:#eef4fb;--soft:#a9bbd0;--line:#25384f;--blue:#8fc1f5;--tint:#3a2a26;--card:#15263b;--del:#ff9d82;--good:#6fd3bf;}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0d1a2b;--ink:#eef4fb;--soft:#a9bbd0;--line:#25384f;--blue:#8fc1f5;--tint:#3a2a26;--card:#15263b;--del:#ff9d82;--good:#6fd3bf;}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:hidden;display:flex;flex-direction:column}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
 h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.05}h2{font-size:22px;line-height:1.2}h3{font-size:17px;line-height:1.3}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;text-align:start}
@@ -29,7 +37,10 @@ h2.sec{margin:32px 0 8px}
 #events,#people,#photos,#church,#team,#users,#year,#send,#paste{padding-top:env(safe-area-inset-top,0px)}
 </style></head><body>
 <style>
-main{flex:1;overflow-y:auto;overflow-x:hidden}
+main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+/* если потянуть главную вниз, над небом то же синее, а не белая полоса */
+main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 50%)}
+#home{background:var(--bg);min-height:100%}
 .w{max-width:1000px;margin:auto;padding:24px 16px 40px}
 .hero{--c:max(230px,27.5vw);position:relative;color:#fff;background:linear-gradient(#17508f 30%,#4d8dc4 74%,#ffc9a0 96%);overflow:hidden}
 .hero svg{position:absolute;left:0;bottom:-1px;width:100%;height:var(--c)}
@@ -78,7 +89,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
  <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="mine" hidden></div><div class="bd" id="hb"></div>
   <div class="two"><div><div class="hd"><h2 data-t="soon"></h2><a class="link" href="#events" data-t="all"></a></div><div id="soon"></div></div>
   <div><div class="hd"><h2 data-t="news"></h2><button class="b" data-add="news" data-t="add"></button></div><div id="news"></div></div></div>
-  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.8</p></div>
+  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.8.1</p></div>
 </section>
 <section id="events" hidden><div class="w"><div class="hd"><h1 data-t="events"></h1><button class="b go" data-add="event" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="evhint"></p><a class="b go" id="ylink" href="#year" style="width:100%;margin-bottom:20px" hidden data-t="yT"></a><a class="link" id="plink" href="#paste" style="margin:-10px 0 10px" hidden data-t="pT"></a><div id="evs"></div><h2 class="sec" data-t="weekly"></h2><div id="wk"></div></div></section>
 <section id="people" hidden><div class="w"><div class="hd"><h1 data-t="bdays"></h1><button class="b go" data-add="person" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="bdhint"></p><div id="ppl"></div></div></section>
@@ -155,7 +166,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
 <section id="send" hidden><div class="w" style="max-width:720px"><a class="link" href="#team" data-t="back"></a><h1 id="snT"></h1><div id="snB"></div></div></section>
 </main><audio id="au" playsinline></audio>
 <style>
-nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 12px))}
+nav{touch-action:none;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 12px))}
 nav a{display:grid;justify-items:center;gap:2px;padding:8px 2px;font-size:13px;color:var(--soft);text-decoration:none;min-height:56px}
 nav a[aria-current]{color:var(--blue);font-weight:600}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

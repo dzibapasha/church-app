@@ -74,6 +74,14 @@ kinds:{feast:'Fest',study:'Seminar, Schulung',guests:'Gäste',youth:'Kinder und 
 free:'Frei',busy:'Schon belegt:',soft:'Zur gleichen Zeit:',softN:'Speichern ist möglich, bitte vorher prüfen.',softQ:'Bitte noch einmal auf „Speichern“ tippen, wenn alles stimmt.',late:'Inzwischen hat jemand anderes diesen Termin belegt. Bitte eine andere Zeit wählen.',back:'Das Ende muss nach dem Beginn liegen.',long:'Höchstens 60 Tage am Stück.',start:'Beginn',end:'Ende',len:'Dauer',days:'Tage',of:'von',off:'Fällt aus',cancel:'An diesem Tag absagen',restore:'Treffen wieder ansetzen',vis:'Sichtbar für',visAll:'alle Angemeldeten',visCal:'nur mit Zugang zum Kalender',
 acc:'Jahreskalender',accs:{none:'sieht nicht',view:'sieht',edit:'trägt ein'},accR:'Jahreskalender: trägt ein (durch die Rolle)'},
 hol:['Neujahr','Karfreitag','Ostersonntag','Ostermontag','Tag der Arbeit','Christi Himmelfahrt','Pfingstsonntag','Pfingstmontag','Fronleichnam','Tag der Deutschen Einheit','Allerheiligen','1. Weihnachtstag','2. Weihnachtstag']});
+// ---------- Тексты: масштаб и звук ----------
+Object.assign(T.ru.y,{zin:'Крупнее',zout:'Мельче'});Object.assign(T.uk.y,{zin:'Більше',zout:'Менше'});Object.assign(T.de.y,{zin:'Größer',zout:'Kleiner'});
+T.ru.a={t:'Звук из зала',off:'Сейчас звук не передаётся.',on:'Звук идёт',from:'Передаёт: ',play:'Слушать',stop:'Остановить',wait:'Соединяю…',lis:'Вы слушаете',end:'Передача закончилась.',fail:'Не получилось соединиться. Подключитесь к тому же Wi-Fi, что и Mac, и попробуйте ещё раз.',tap:'Нажмите «Слушать» ещё раз.',lan:'напрямую по Wi-Fi',net:'через интернет',delay:'задержка примерно',ms:'мс',src:'Передавать звук с этого компьютера',
+sT:'Звук с этого компьютера',sN:'Для церковного Mac. Пока страница открыта и передача включена, операторы слышат всё, что приходит на вход, и разговоры у включённых микрофонов тоже.',arm:'Включить вход',dis:'Выключить вход',dev:'Вход звука',lvl:'Уровень',go:'Начать передачу',halt:'Остановить передачу',auto:'Начинать самому, когда появится звук',autoN:'Только во время собраний из расписания: за 30 минут до начала. Через 5 минут тишины передача выключится.',idle:'Вход выключен',armed:'Вход включён, передачи нет',air:'Идёт передача',n:'Слушают: ',busy:'Уже передаёт другой компьютер: ',mic:'Нет доступа к звуку. Разрешите его для Chrome: Системные настройки, Конфиденциальность, Микрофон.',lost:'Вход звука пропал. Проверьте кабель и включите снова.',ctx:'Нажмите «Включить вход» один раз, браузер ждёт нажатия.',quiet:'Звука на входе пока нет.',weak:'Связь с базой пропала, пробую снова.'};
+T.uk.a={t:'Звук із залу',off:'Зараз звук не передається.',on:'Звук іде',from:'Передає: ',play:'Слухати',stop:'Зупинити',wait:'З’єдную…',lis:'Ви слухаєте',end:'Передача закінчилася.',fail:'Не вдалося з’єднатися. Під’єднайтеся до того самого Wi-Fi, що й Mac, і спробуйте ще раз.',tap:'Натисніть «Слухати» ще раз.',lan:'напряму через Wi-Fi',net:'через інтернет',delay:'затримка приблизно',ms:'мс',src:'Передавати звук із цього комп’ютера',
+sT:'Звук із цього комп’ютера',sN:'Для церковного Mac. Поки сторінка відкрита й передача ввімкнена, оператори чують усе, що надходить на вхід, і розмови біля ввімкнених мікрофонів теж.',arm:'Увімкнути вхід',dis:'Вимкнути вхід',dev:'Вхід звуку',lvl:'Рівень',go:'Почати передачу',halt:'Зупинити передачу',auto:'Починати самому, коли з’явиться звук',autoN:'Лише під час зібрань із розкладу: за 30 хвилин до початку. Після 5 хвилин тиші передача вимкнеться.',idle:'Вхід вимкнено',armed:'Вхід увімкнено, передачі немає',air:'Іде передача',n:'Слухають: ',busy:'Уже передає інший комп’ютер: ',mic:'Немає доступу до звуку. Дозвольте його для Chrome: Системні параметри, Приватність, Мікрофон.',lost:'Вхід звуку зник. Перевірте кабель і ввімкніть знову.',ctx:'Натисніть «Увімкнути вхід» один раз, браузер чекає на натискання.',quiet:'Звуку на вході поки немає.',weak:'Зв’язок із базою зник, пробую знову.'};
+T.de.a={t:'Ton aus dem Saal',off:'Im Moment wird kein Ton übertragen.',on:'Ton läuft',from:'Überträgt: ',play:'Anhören',stop:'Anhalten',wait:'Verbinde…',lis:'Sie hören zu',end:'Die Übertragung ist beendet.',fail:'Die Verbindung hat nicht geklappt. Bitte mit demselben WLAN wie der Mac verbinden und erneut versuchen.',tap:'Bitte noch einmal auf „Anhören“ tippen.',lan:'direkt über WLAN',net:'über das Internet',delay:'Verzögerung etwa',ms:'ms',src:'Ton von diesem Computer übertragen',
+sT:'Ton von diesem Computer',sN:'Für den Kirchen-Mac. Solange die Seite offen ist und die Übertragung läuft, hört die Technik alles, was am Eingang ankommt, auch Gespräche an offenen Mikrofonen.',arm:'Eingang einschalten',dis:'Eingang ausschalten',dev:'Toneingang',lvl:'Pegel',go:'Übertragung starten',halt:'Übertragung stoppen',auto:'Von selbst starten, sobald Ton da ist',autoN:'Nur während der Treffen aus dem Plan, ab 30 Minuten vorher. Nach 5 Minuten Stille endet die Übertragung.',idle:'Eingang ist aus',armed:'Eingang ist an, keine Übertragung',air:'Übertragung läuft',n:'Zuhörer: ',busy:'Ein anderer Computer überträgt schon: ',mic:'Kein Zugriff auf den Ton. Bitte für Chrome erlauben: Systemeinstellungen, Datenschutz, Mikrofon.',lost:'Der Toneingang ist weg. Bitte Kabel prüfen und neu einschalten.',ctx:'Bitte einmal auf „Eingang einschalten“ klicken, der Browser wartet darauf.',quiet:'Am Eingang ist noch kein Ton.',weak:'Verbindung zur Datenbank verloren, neuer Versuch läuft.'};
 const APP='https://dzibapasha.github.io/church-app/';
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -161,7 +169,7 @@ function drawTeam(){drawDuty();const rk=rank(),up=S.plan.filter(x=>+planAt(x)+72
  $('chk').innerHTML=rk<2?'':`<h2 style="margin-bottom:8px">${t.chkT}</h2>`+(e?`<p class="s" style="margin-bottom:8px">${esc(tx(e.title))}, ${loc(e.at,{day:'numeric',month:'long'})}</p>`:'')+t.chk.map((c,i)=>`<label class="ck"><input type="checkbox" id="ck${i}" data-ck="${ck}"${done.includes(String(i))?' checked':''}><span>${c}</span></label>`).join('')+`<p class="s" style="margin-top:8px">${t.chkN}</p>`;
  $('edbox').hidden=rk<3;$('edit').textContent=ed()?t.off:t.on}
 let edOn=get('church-edit')==='1';const ed=()=>edOn&&rank()>2;
-const paint=()=>{document.body.classList.toggle('ed',ed());draw();drawTeam();drawYear()},setEd=v=>{edOn=v;put('church-edit',v?'1':'0');paint()};
+const paint=()=>{document.body.classList.toggle('ed',ed());draw();drawTeam();drawYear();drawSnd();if($('send').hidden||TX.st==='idle')drawSend()},setEd=v=>{edOn=v;put('church-edit',v?'1':'0');paint()};
 
 // ---------- Календарь года ----------
 const KS=['feast','study','guests','youth','family','other'];
@@ -180,16 +188,29 @@ const next=ds=>{const d=YMD(ds);d.setDate(d.getDate()+1);return iso(d)},nd=b=>Ma
 const dayRow=(ds,wall)=>{const d=YMD(ds),h=holi(d.getFullYear())[ds],n=nd;
  return`<div class="yd${inSch(ds)?' sch':''}${d.getDay()===0||h!==undefined?' sun':''}${ds===iso(new Date())?' td':''}"><span class="n"><b>${p2(d.getDate())}</b> ${loc(d,{weekday:'short'})}</span><div class="it">${books(ds).map(b=>{const k=n(b),i=k>1?nd({d1:b.d1,d2:ds}):0;return`<button class="k ${b.kind}${b.status==='maybe'?' maybe':''}" data-bk="${esc(b.id)}">${b.t1&&b.d1===ds?esc(b.t1)+' ':''}${esc(tx(b.title))}${b.status==='maybe'?' ?':''}${k>1&&!wall?` (${i} ${t.y.of} ${k})`:''}</button>`}).join('')}${h!==undefined?`<span class="hn">${t.hol[h]}</span>`:''}${regs(ds,Y.g).map(({e,off})=>`<button class="rg${off?' off':''}" data-occ="${esc(e.id)}|${ds}">${esc(e.time)}${wall?'':' '+esc(tx(e.title))}</button>`).join('')}</div>${calLv()>1?`<button class="pl1" data-nb="${ds}" aria-label="${t.y.add}, ${wh(d)}">+</button>`:''}</div>`};
 const mDays=(y,m)=>Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>y+'-'+p2(m+1)+'-'+p2(i+1)),mName=(y,m,o)=>cap(loc(new Date(y,m,1),{month:'long',...o}));
+let Z=+(get('church-zoom')||1);if(![1,2,3].includes(Z))Z=1;
 const wide=matchMedia('(min-width:1100px)');wide.addEventListener&&wide.addEventListener('change',()=>drawYear());
+// масштаб: 1 весь год на экране, 2 средний, 3 крупно. На широком экране 1 это обзор, 2 таблица как на стене
+const zMax=()=>wide.matches?2:3,zoom=d=>{const z=Math.max(1,Math.min(zMax(),Math.min(Z,zMax())+d));if(z===Z)return;Z=z;put('church-zoom',z);drawYear()};
+function fitYear(){const g=document.querySelector('.ym.z1');if(!g||$('year').hidden)return;const m=$('main'),n=wide.matches?4:3,rows=12/n;let w=0;
+ for(let r=0;r<rows;r++)w+=Math.max(...Array.from({length:n},(_,i)=>{const x=r*n+i;return Math.ceil(((new Date(Y.y,x,1).getDay()+6)%7+new Date(Y.y,x+1,0).getDate())/7)}));
+ const top=g.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop,h=m.clientHeight-top-10,dh=Math.max(13,Math.min(38,Math.floor((h-rows*21-(rows-1)*8)/w*10)/10)),cw=(g.clientWidth-(n-1)*14)/n/7;
+ g.style.setProperty('--dh',dh+'px');g.style.setProperty('--fs',Math.max(9,Math.min(18,dh*.74,cw*.72)).toFixed(1)+'px')}
+let fT;addEventListener('resize',()=>{clearTimeout(fT);fT=setTimeout(fitYear,120)});
+// щипок двумя пальцами меняет масштаб на один шаг
+let pz=0;const pd=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+$('yr').addEventListener('touchstart',e=>{pz=e.touches.length===2&&Y.v==='year'?pd(e):0},{passive:true});
+$('yr').addEventListener('touchmove',e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const k=pd(e)/pz;if(k>1.3||k<.77){pz=0;zoom(k>1?1:-1)}},{passive:false});
 function drawYear(){if($('year').hidden)return;const o=$('yr');if(!calLv()){o.innerHTML=`<a class="link" href="#events">${t.back}</a><h1>${t.yT}</h1><p style="margin-top:12px">${me?t.y.no:t.needlog}</p>`;return}
  const yr=Y.v==='year',nm=yr?String(Y.y):mName(Y.y,Y.m,{month:'short',year:'numeric'}),M=Array.from({length:12},(_,i)=>i);
  const mini=m=>{const D=mDays(Y.y,m),f=(YMD(D[0]).getDay()+6)%7,today=iso(new Date());return`<button data-ym="${m}"><h3>${mName(Y.y,m)}</h3><div class="mg">${'<i></i>'.repeat(f)}${D.map((ds,i)=>{const b=books(ds),x=b.find(q=>q.status==='ok')||b[0];return`<i class="${x?'k '+x.kind+(x.status==='maybe'?' maybe ':' '):''}${inSch(ds)?'sch ':''}${(f+i)%7===6||holi(Y.y)[ds]!==undefined?'sun ':''}${ds===today?'td':''}">${i+1}</i>`}).join('')}</div></button>`};
  const L=S.book.filter(b=>b.d1<=Y.y+'-12-31'&&b.d2>=Y.y+'-01-01').sort((a,b)=>a.d1<b.d1?-1:1);
- o.innerHTML=`<a class="link" href="#events">${t.back}</a><h1>${t.yT}</h1><div class="yb"><div class="nv"><button data-yn="-1" aria-label="−1">‹</button><b>${nm}</b><button data-yn="1" aria-label="+1">›</button></div><div class="sg"><button data-yv="year" aria-pressed="${yr}">${t.y.year}</button><button data-yv="month" aria-pressed="${!yr}">${t.y.month}</button></div>${calLv()>1?`<button class="b go" data-nb="">${t.y.add}</button>`:''}</div>`
- +(yr?(wide.matches?[0,6].map(h=>`<div class="wall">${M.slice(h,h+6).map(m=>`<div><h3 style="margin-bottom:6px">${mName(Y.y,m)}</h3><div class="dl">${mDays(Y.y,m).map(d=>dayRow(d,1)).join('')}</div></div>`).join('')}</div>`).join(''):`<div class="ym">${M.map(mini).join('')}</div>`):`<div class="dl">${mDays(Y.y,Y.m).map(d=>dayRow(d)).join('')}</div>`)
+ const z=Math.min(Z,zMax()),wall=wide.matches&&z===2;
+ o.innerHTML=`<div class="ytop"><a class="link" href="#events">${t.back}</a><h1>${t.yT}</h1>${calLv()>1?`<button class="b go" data-nb="" aria-label="${t.y.add}">+</button>`:''}</div><div class="yb"><div class="nv"><button data-yn="-1" aria-label="−1">‹</button><b>${nm}</b><button data-yn="1" aria-label="+1">›</button></div><div class="sg"><button data-yv="year" aria-pressed="${yr}">${t.y.year}</button><button data-yv="month" aria-pressed="${!yr}">${t.y.month}</button></div>${yr?`<div class="zm"><button data-zm="-1" aria-label="${t.y.zout}"${z===1?' disabled':''}>−</button><button data-zm="1" aria-label="${t.y.zin}"${z===zMax()?' disabled':''}>+</button></div>`:''}</div>`
+ +(yr?(wall?[0,6].map(h=>`<div class="wall">${M.slice(h,h+6).map(m=>`<div><h3 style="margin-bottom:6px">${mName(Y.y,m)}</h3><div class="dl">${mDays(Y.y,m).map(d=>dayRow(d,1)).join('')}</div></div>`).join('')}</div>`).join(''):`<div class="ym z${z}" style="--n:${wide.matches?4:[3,Math.max(2,Math.floor(innerWidth/260)),1][z-1]}">${M.map(mini).join('')}</div>`):`<div class="dl">${mDays(Y.y,Y.m).map(d=>dayRow(d)).join('')}</div>`)
  +`<div class="lg2">${KS.map(k=>`<span><i class="k ${k}"></i>${t.y.kinds[k]}</span>`).join('')}<span><i class="k maybe"></i>${t.y.maybe}</span><span><i style="background:#f2c200"></i>${t.y.sch}</span></div>`
- +(yr&&!wide.matches?'':`<label class="ck" style="border:0"><input type="checkbox" id="ygrp"${Y.g?' checked':''}><span style="color:inherit;text-decoration:none">${t.y.grp}</span></label>`)
- +(yr?`<h2 class="sec">${t.y.all}</h2>`+(L.map(b=>`<div class="row"><button data-bk="${esc(b.id)}">${box(YMD(b.d1))}<span class="g2"><h3>${esc(tx(b.title))}</h3><span class="s">${esc(b.d1===b.d2?cap(wh(YMD(b.d1)))+', '+bt(b):cap(bt(b)))}${b.status==='maybe'?', '+t.y.maybe.toLowerCase():''}</span></span></button></div>`).join('')||`<p class="s">${t.y.none}</p>`):'')}
+ +(yr&&!wall?'':`<label class="ck" style="border:0"><input type="checkbox" id="ygrp"${Y.g?' checked':''}><span style="color:inherit;text-decoration:none">${t.y.grp}</span></label>`)
+ +(yr?`<h2 class="sec">${t.y.all}</h2>`+(L.map(b=>`<div class="row"><button data-bk="${esc(b.id)}">${box(YMD(b.d1))}<span class="g2"><h3>${esc(tx(b.title))}</h3><span class="s">${esc(b.d1===b.d2?cap(wh(YMD(b.d1)))+', '+bt(b):cap(bt(b)))}${b.status==='maybe'?', '+t.y.maybe.toLowerCase():''}</span></span></button></div>`).join('')||`<p class="s">${t.y.none}</p>`):'');fitYear()}
 function binfo(id){const b=S.book.find(x=>x.id===id);if(!b)return;const f=(d,x)=>cap(loc(YMD(d),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+(x?', '+x:''),n=nd(b);
  const len=b.t1&&n===1?(m=>Math.floor(m/60)+':'+p2(m%60))((be(b)-bs(b))/6e4):n+' '+t.y.days;
  $('frm').innerHTML=`<h2>${esc(tx(b.title))}</h2><dl class="dtl">${[[t.y.start,f(b.d1,b.t1)],[t.y.end,f(b.d2,b.t2)],[t.y.len,(b.t1?'':t.y.day+', ')+len],[t.y.venue,t.y.venues[b.venue]],[t.y.kind,t.y.kinds[b.kind]],[t.y.status,t.y.stats[b.status]],[t.y.resp,b.resp],[t.y.note,b.note],calLv()?[t.y.vis,b.pub?t.y.visAll:t.y.visCal]:['','']].filter(r=>r[1]).map(([a,c])=>`<dt>${a}</dt><dd style="white-space:pre-line">${esc(c)}</dd>`).join('')}</dl><div class="acts">${calLv()>1?`<button type="button" class="b go" data-be="${esc(id)}">${t.edit}</button>`:''}<button type="button" class="b" data-x>${t.close}</button></div>`;if(!$('dlg').open)$('dlg').showModal()}
@@ -219,6 +240,64 @@ async function saveBook(id,v){const r=bval(),bad=bbad(r);if(bad)return bad;const
  Y.y=+r.d1.slice(0,4);Y.m=+r.d1.slice(5,7)-1;await load();return''}
 const skip=(id,ds)=>run(async()=>{const e=S.event.find(x=>x.id===id),k=e.skip||[],q=await sb.from('events').update({skip:k.includes(ds)?k.filter(x=>x!==ds):[...k,ds]}).eq('id',id).select('id');if(q.error)return why(q.error);if(!q.data.length)return t.e.right;await load();return''});
 
+// ---------- Звук из зала ----------
+// Звук идёт прямо с Mac на телефон (WebRTC). База только передаёт адреса, правила доступа в ней же.
+const ICE={iceServers:[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]},nap=ms=>new Promise(r=>setTimeout(r,ms));
+const rpc=async(n,p)=>{const {data,error}=await sb.rpc(n,p);if(error)throw error;return data};
+const gathered=(pc,ms)=>new Promise(r=>{const f=()=>pc.iceGatheringState==='complete'&&r();pc.addEventListener('icegatheringstatechange',f);f();setTimeout(r,ms)});
+// просим стерео и хорошее качество: по умолчанию кодек настроен на голос
+const hifi=x=>{const m=x.match(/a=rtpmap:(\d+) opus\/48000/i);return m?x.replace(new RegExp('(a=fmtp:'+m[1]+' [^\\r\\n]*)'),(q)=>/stereo=1/.test(q)?q:q+';stereo=1;sprop-stereo=1;maxaveragebitrate=128000'):x};
+const HL={st:'off',live:false,by:'',pc:null,n:0,tries:0,msg:'',info:''};
+async function sndCheck(){if(rank()<2||!sb||document.hidden||($('team').hidden&&HL.st==='off'))return;try{const d=await rpc('audio_status');HL.live=d.on;HL.by=d.by||'';HL.mine=d.mine}catch{return}
+ if(!HL.live&&HL.st!=='off'&&(!HL.pc||HL.pc.connectionState!=='connected'))hush(t.a.end);else drawSnd()}
+function hush(m){HL.n++;HL.st='off';HL.msg=m||'';HL.info='';HL.tries=0;if(HL.pc){HL.pc.onconnectionstatechange=null;HL.pc.close();HL.pc=null}$('au').pause();$('au').srcObject=null;try{navigator.mediaSession.playbackState='none'}catch{}drawSnd()}
+const again=my=>{if(my!==HL.n)return;if(HL.tries++<2)listen(1);else hush(HL.live?t.a.fail:t.a.end)};
+async function listen(re){const my=++HL.n,au=$('au');if(!re)HL.tries=0;if(HL.pc){HL.pc.onconnectionstatechange=null;HL.pc.close()}HL.st='wait';HL.msg=HL.info='';
+ try{navigator.audioSession.type='playback'}catch{}
+ try{const pc=HL.pc=new RTCPeerConnection(ICE),tr=pc.addTransceiver('audio',{direction:'recvonly'});au.srcObject=new MediaStream([tr.receiver.track]);au.play().catch(()=>{});drawSnd();
+ pc.onconnectionstatechange=()=>{if(my!==HL.n)return;const s=pc.connectionState;if(s==='connected'){HL.st='on';HL.tries=0;au.play().catch(()=>{HL.msg=t.a.tap;drawSnd()});try{navigator.mediaSession.metadata=new MediaMetadata({title:t.a.t,artist:t.church,artwork:[{src:'logo-192.png',sizes:'192x192',type:'image/png'}]});navigator.mediaSession.playbackState='playing'}catch{}drawSnd()}else if(s==='failed')again(my);else if(s==='disconnected')setTimeout(()=>{if(pc.connectionState==='disconnected')again(my)},6000)};
+ await pc.setLocalDescription(await pc.createOffer());await gathered(pc,1500);if(my!==HL.n)return;
+ const id=await rpc('audio_call',{p_offer:hifi(pc.localDescription.sdp)});if(my!==HL.n)return;if(!id){HL.live=false;return hush(t.a.off)}
+ let ans='';for(let i=0;i<22&&!ans;i++){await nap(700);if(my!==HL.n)return;ans=await rpc('audio_answer_get',{p_id:id})}
+ if(my!==HL.n)return;if(!ans)return again(my);await pc.setRemoteDescription({type:'answer',sdp:ans});
+ setTimeout(()=>{if(my===HL.n&&HL.st==='wait')again(my)},12000)}catch(e){console.warn('audio',e&&e.message);if(my===HL.n)hush(t.a.fail)}}
+async function sndInfo(){const pc=HL.pc;if(HL.st!=='on'||!pc)return;try{const R=new Map();(await pc.getStats()).forEach(x=>R.set(x.id,x));let p,i;for(const x of R.values()){if(x.type==='candidate-pair'&&x.state==='succeeded'&&(x.nominated||x.selected))p=x;if(x.type==='inbound-rtp')i=x}
+ if(!p)return;const rc=R.get(p.remoteCandidateId)||{},lc=R.get(p.localCandidateId)||{},n=(i&&i.jitterBufferEmittedCount)||0,dN=n-(pc.n0||0),dD=((i&&i.jitterBufferDelay)||0)-(pc.d0||0),jb=dN>0?dD/dN*1000:60;pc.n0=n;pc.d0=(i&&i.jitterBufferDelay)||0;
+ HL.info=(rc.candidateType==='host'||lc.candidateType==='host'&&rc.candidateType!=='srflx'?t.a.lan:t.a.net)+', '+t.a.delay+' '+Math.round((jb+(p.currentRoundTripTime||0)*500+40)/10)*10+'\u00a0'+t.a.ms;drawSnd()}catch{}}
+function drawSnd(){const o=$('snd');o.hidden=rank()<2;if(o.hidden)return;const live=HL.live||HL.st==='on',h=`<h2>${t.a.t}</h2><p class="air${live?' on':''}" style="margin-top:6px" role="status">${HL.st==='on'?t.a.lis:HL.st==='wait'?t.a.wait:live?t.a.on:t.a.off}</p>${live&&HL.by?`<p class="s">${t.a.from}${esc(HL.by)}</p>`:''}${HL.info?`<p class="s">${HL.info}</p>`:''}${HL.msg&&HL.msg!==t.a.off?`<p style="font-weight:600;margin-top:6px">${HL.msg}</p>`:''}<div class="acts">${HL.st==='off'?(live&&!HL.mine?`<button class="b go" data-ls="1">${t.a.play}</button>`:''):`<button class="b" data-ls="0">${t.a.stop}</button>`}</div>${ios?'':`<a class="link" href="#send">${t.a.src}</a>`}`;if(o._h!==h){o._h=h;o.innerHTML=h}}
+
+// ---------- Передача с церковного Mac ----------
+const TX={st:'idle',P:new Map(),dev:get('church-snd-dev')||'',auto:get('church-snd-auto')==='1',list:[],loud:0,quiet:0,db:-90,msg:'',man:false};
+const inTime=()=>{const n=new Date(),ds=iso(n),ok=(a,z)=>n>=+a-18e5&&n<=+z+18e5;return regs(ds,false).some(({e,off})=>{if(off)return false;const at=hm(YMD(ds),e.time);return ok(at,endOf({...e,at}))})||S.book.some(b=>b.t1&&b.venue==='house'&&ok(bs(b),be(b)))};
+async function arm(auto){TX.msg='';if(!navigator.mediaDevices){TX.msg=t.a.mic;return drawSend()}
+ const want=d=>({audio:{...(d?{deviceId:{exact:d}}:{}),echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}}});let s;
+ try{s=await navigator.mediaDevices.getUserMedia(want(TX.dev))}catch(e){if(TX.dev&&e.name!=='NotAllowedError'){try{s=await navigator.mediaDevices.getUserMedia(want(''))}catch{}}if(!s){TX.msg=t.a.mic;return drawSend()}}
+ const old=TX.s,tr=s.getAudioTracks()[0];try{tr.contentHint='music'}catch{}TX.s=s;TX.dev=tr.getSettings().deviceId||TX.dev;put('church-snd-dev',TX.dev);
+ tr.onended=()=>{if(TX.s===s){disarm();TX.msg=t.a.lost;drawSend()}};
+ for(const pc of TX.P.values())for(const q of pc.getSenders())q.replaceTrack(tr).catch(()=>{});if(old)old.getTracks().forEach(x=>{x.onended=null;x.stop()});
+ if(!TX.cx)TX.cx=new AudioContext();if(TX.src)TX.src.disconnect();TX.an=TX.cx.createAnalyser();TX.an.fftSize=4096;TX.src=TX.cx.createMediaStreamSource(s);TX.src.connect(TX.an);
+ if(TX.cx.state==='suspended'){await Promise.race([TX.cx.resume(),nap(400)]);if(TX.cx.state==='suspended'&&auto)TX.msg=t.a.ctx}
+ TX.list=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');if(TX.st==='idle')TX.st='armed';put('church-snd-on','1');TX.quiet=0;TX.loud=0;
+ clearInterval(TX.tk);TX.tk=setInterval(tick,200);try{TX.wl=await navigator.wakeLock.request('screen')}catch{}drawSend()}
+function disarm(){ground();clearInterval(TX.tk);if(TX.s)TX.s.getTracks().forEach(x=>{x.onended=null;x.stop()});TX.s=null;TX.st='idle';TX.msg='';put('church-snd-on','0');try{TX.wl&&TX.wl.release()}catch{}drawSend()}
+function tick(){const b=new Float32Array(TX.an.fftSize);TX.an.getFloatTimeDomainData(b);let q=0;for(const x of b)q+=x*x;TX.db=Math.max(-90,10*Math.log10(q/b.length+1e-9));const m=$('mt');if(m)m.style.width=Math.max(0,Math.min(100,(TX.db+70)/70*100))+'%';
+ if(TX.db>-50){TX.loud+=.2;TX.quiet=0}else{TX.quiet+=.2;TX.loud=Math.max(0,TX.loud-.1)}const c=$('mq');if(c)c.hidden=TX.quiet<8;
+ if(TX.auto&&!TX.wait){if(TX.st==='armed'&&TX.loud>3&&inTime())onAir(false);else if(TX.st==='air'&&!TX.man&&(TX.quiet>300||!inTime()))ground()}}
+async function onAir(man){if(TX.wait||TX.st!=='armed')return;TX.wait=true;TX.msg='';try{const r=await rpc('audio_beat',{p_on:true});if(r==='busy'){const d=await rpc('audio_status');TX.msg=t.a.busy+(d.by||'?')}else if(TX.s){TX.st='air';TX.man=man;const my=TX.run={};beatLoop(my);inLoop(my)}}catch(e){TX.msg=why(e)}
+ if(TX.st!=='air')setTimeout(()=>{TX.wait=false},man?0:15000);else TX.wait=false;drawSend()}
+async function beatLoop(my){while(TX.run===my){await nap(10000);if(TX.run!==my)return;try{const r=await rpc('audio_beat',{p_on:true});if(TX.run===my&&r==='busy'){ground(1);TX.msg=t.a.busy;drawSend()}else if(TX.msg===t.a.weak){TX.msg='';drawSend()}}catch{if(TX.run===my){TX.msg=t.a.weak;drawSend()}}}}
+async function inLoop(my){while(TX.run===my){try{for(const c of await rpc('audio_inbox'))if(TX.run===my&&!TX.P.has(c.id)&&TX.P.size<10)serve(c)}catch{}await nap(1500)}}
+async function serve(c){const pc=new RTCPeerConnection(ICE),end=()=>{pc.onconnectionstatechange=null;pc.close();TX.P.delete(c.id);drawSend()};pc.who=c.name;TX.P.set(c.id,pc);
+ pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(s==='failed'||s==='closed')end();else{if(s==='disconnected')setTimeout(()=>{if(pc.connectionState==='disconnected')end()},15000);drawSend()}};
+ try{pc.addTrack(TX.s.getAudioTracks()[0],TX.s);await pc.setRemoteDescription({type:'offer',sdp:c.offer});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc,1500);if(!await rpc('audio_answer',{p_id:c.id,p_answer:hifi(pc.localDescription.sdp)}))end();else setTimeout(()=>{if(pc.connectionState!=='connected'&&TX.P.get(c.id)===pc)end()},30000)}catch(e){console.warn('serve',e&&e.message);end()}}
+function ground(keep){const was=TX.st==='air';TX.run=null;for(const pc of TX.P.values()){pc.onconnectionstatechange=null;pc.close()}TX.P.clear();if(was){TX.st='armed';TX.loud=0;if(!keep)rpc('audio_beat',{p_on:false}).catch(()=>{})}TX.man=false;drawSend()}
+function drawSend(){if($('send').hidden)return;$('snT').textContent=t.a.sT;const o=$('snB');if(rank()<2){o.innerHTML=`<p style="margin-top:12px">${t.needlog}</p>`;return}
+ const st=TX.st,ears=[...TX.P.values()].filter(p=>p.connectionState==='connected');
+ o.innerHTML=`<p style="margin:10px 0 16px">${t.a.sN}</p><div class="bd"><p class="air${st==='air'?' on':''}" style="font-size:20px" role="status">${t.a[st]}</p>${st==='air'?`<p style="margin-top:4px">${t.a.n}${ears.length}${ears.length?' ('+ears.map(p=>esc(p.who)).join(', ')+')':''}</p>`:''}${TX.msg?`<p style="font-weight:600;margin-top:8px">${esc(TX.msg)}</p>`:''}`
+ +(st==='idle'?`<div class="acts"><button class="b go" data-sn="arm">${t.a.arm}</button></div>`:`<label for="sdev">${t.a.dev}</label><select id="sdev">${TX.list.map((d,i)=>`<option value="${esc(d.deviceId)}"${d.deviceId===TX.dev?' selected':''}>${esc(d.label||t.a.dev+' '+(i+1))}</option>`).join('')}</select><p style="margin-top:14px;font-weight:500">${t.a.lvl}</p><div class="mtr"><div id="mt"></div><i style="left:28.6%"></i></div><p class="s" id="mq" hidden>${t.a.quiet}</p><div class="acts">${st==='air'?`<button class="b go" data-sn="halt">${t.a.halt}</button>`:`<button class="b go" data-sn="go">${t.a.go}</button>`}<button class="b" data-sn="dis">${t.a.dis}</button></div>`)
+ +`<label class="ck" style="border:0;margin-top:14px"><input type="checkbox" id="sauto"${TX.auto?' checked':''}><span style="color:inherit;text-decoration:none">${t.a.auto}<br><span class="s">${t.a.autoN}</span></span></label></div>`}
+setInterval(sndCheck,8000);setInterval(sndInfo,2500);
+
 // ---------- Вход, люди и приглашения ----------
 const why=e=>!e?t.e.net:/last_admin/.test(e.message)?t.lastAdm:e.code==='42501'||/forbidden|row-level/.test(e.message)?t.e.right:t.e.net;
 function signForm(){cur={k:'sign'};$('frm').innerHTML=`<h2>${t.signT}</h2>${ios&&!app?`<p style="margin-top:8px;font-weight:600">${t.iosFirst}</p>`:''}<label>${t.nameL}<input id="f-name" name="name" required maxlength="80" autocomplete="name"></label><label>${t.codeL}<input id="f-code" name="code" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"></label><p class="s" style="margin-top:8px">${t.codeH}</p><p role="status" id="fst" style="margin-top:8px;font-weight:600"></p><div class="acts"><button class="b go">${t.sign}</button><button type="button" class="b" data-x>${t.cancel}</button></div>`;$('dlg').showModal()}
@@ -227,7 +306,7 @@ async function signIn(v){if(!sb)return t.e.net;let {data:{session}}=await sb.aut
  const {data,error}=await sb.rpc('redeem_invite',{p_code:v.code,p_name:v.name});if(error)return t.e.net;if(data!=='ok')return t.e[data]||t.e.net;
  try{navigator.storage.persist()}catch{}await load();return''}
 async function leave(){const {error}=await sb.from('members').delete().eq('user_id',me.user_id);if(error){$('mest').textContent=why(error);return}
- await sb.auth.signOut();me=null;S.news=[];S.person=[];S.plan=[];S.duty=[];S.book=[];S.event=S.event.map(e=>({...e,link:''}));keep();paint();load()}
+ if(TX.st!=='idle')disarm();hush();await sb.auth.signOut();me=null;S.news=[];S.person=[];S.plan=[];S.duty=[];S.book=[];S.event=S.event.map(e=>({...e,link:''}));keep();paint();load()}
 let made='';
 async function drawUsers(msg){if(rank()<4){$('ulist').innerHTML=`<p>${t.needlog}</p>`;$('uinv').innerHTML='';return}
  const {data,error}=await sb.from('members').select('user_id,name,role,cal').order('name');const opt=r=>Object.keys(R).map(k=>`<option value="${k}"${k===r?' selected':''}>${t.role[k]}</option>`).join('');
@@ -237,6 +316,7 @@ async function drawUsers(msg){if(rank()<4){$('ulist').innerHTML=`<p>${t.needlog}
 const showMade=()=>{if(made&&$('ivo'))$('ivo').innerHTML=`<p style="margin-top:16px">${t.invOk}</p><p style="font-size:28px;font-weight:700">${esc(made)}</p><textarea id="f-hi" readonly aria-label="${t.invT}">${esc(t.invMsg(made))}</textarea><p class="s" id="cp"></p><div class="acts"><button class="b" data-copy>${t.copy}</button></div>`};
 document.addEventListener('change',async ev=>{const x=ev.target;if(x.id==='dme'){who=x.value;put('church-duty-me',who);drawDuty()}if(x.dataset.ck)put(x.dataset.ck,[...document.querySelectorAll('[data-ck]')].map((c,i)=>c.checked?i:'').filter(v=>v!=='').join(','));
  if(x.id==='iv-r'){const one=R[x.value]>2;$('iv-n').disabled=$('iv-c').disabled=one;if(one)$('iv-n').value='1'}
+ if(x.id==='sdev'){TX.dev=x.value;arm()}if(x.id==='sauto'){TX.auto=x.checked;put('church-snd-auto',x.checked?'1':'0')}
  if(x.id==='ygrp'){Y.g=x.checked;drawYear()}
  if(x.dataset.cal){const {data,error}=await sb.from('members').update({cal:x.value}).eq('user_id',x.dataset.cal).select('user_id');drawUsers(error||!data.length?why(error||{code:'42501'}):'')}
  if(x.dataset.role){const {data,error}=await sb.from('members').update({role:x.value}).eq('user_id',x.dataset.role).select('user_id');await load();drawUsers(error||!data.length?why(error||{code:'42501'}):'')}});
@@ -282,9 +362,12 @@ let pt;function push(){const e=list()[0];if(!e)return;
 document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(!b)return;const d=b.dataset;
  if(d.lang)setLang(d.lang);else if(b.id==='demo')push();else if('px'in d)$('push').hidden=true;
  else if('sign'in d)signForm();
+ else if(d.ls)d.ls==='1'?listen():hush();
+ else if(d.sn)({arm:()=>arm(),dis:disarm,go:()=>onAir(true),halt:()=>{if(TX.auto){TX.auto=false;put('church-snd-auto','0')}ground()}})[d.sn]();
  else if(d.bk)binfo(d.bk);else if(d.be)bform(d.be);else if('nb'in d)bform('',d.nb||(Y.v==='month'&&iso(new Date()).slice(0,7)!==Y.y+'-'+p2(Y.m+1)?Y.y+'-'+p2(Y.m+1)+'-01':''));
  else if(d.occ){const [i,x]=d.occ.split('|');info(i,x)}else if(d.skip){const [i,x]=d.skip.split('|');skip(i,x)}
  else if(d.ym){Y.m=+d.ym;Y.v='month';drawYear();$('main').scrollTop=0}else if(d.yv){Y.v=d.yv;drawYear()}
+ else if(d.zm)zoom(+d.zm);
  else if(d.yn){if(Y.v==='year')Y.y+=+d.yn;else{const x=new Date(Y.y,Y.m+ +d.yn,1);Y.y=x.getFullYear();Y.m=x.getMonth()}Y.y=Math.max(2026,Math.min(2040,Y.y));drawYear()}
  else if('leave'in d){if(d.sure)leave();else{d.sure=1;b.textContent=t.sureLeave}}
  else if(d.rm){if(d.sure)sb.from('members').delete().eq('user_id',d.rm).then(({error})=>drawUsers(error?why(error):''));else{d.sure=1;b.textContent=t.sure}}
@@ -298,7 +381,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(
  else if(d.big){ev.preventDefault();$('frm').innerHTML=`<img alt="${t.phalt}" style="width:100%;border-radius:12px" src="${d.big}"><div class="acts"><button type="button" class="b" data-x>${t.close}</button></div>`;$('dlg').showModal()}
  else if('ins'in d&&inst){inst.prompt();inst=null;drawInst()}});
 $('pw').addEventListener('change',ev=>{if(ev.target.id!=='file')return;for(const f of ev.target.files)albums[alb].f.unshift({u:URL.createObjectURL(f),v:f.type.startsWith('video')});drawPh()});
-const route=()=>{const h=location.hash.slice(1),v=['home','events','people','photos','church','team','users','year'].includes(h)?h:'home';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+(v==='team'||v==='users'?'church':v==='year'?'events':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('main').scrollTop=0;made='';if(v==='users')drawUsers();if(v==='year')drawYear()};
+const route=()=>{const h=location.hash.slice(1),v=['home','events','people','photos','church','team','users','year','send'].includes(h)?h:'home';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+(v==='team'||v==='users'||v==='send'?'church':v==='year'?'events':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('main').scrollTop=0;made='';if(v==='users')drawUsers();if(v==='year')drawYear();if(v==='team')sndCheck();if(v==='send'){drawSend();if(TX.st==='idle'&&get('church-snd-on')==='1'&&rank()>1)arm(1)}};
 addEventListener('hashchange',route);
 
 // ---------- Установка и обновления ----------
@@ -306,6 +389,7 @@ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(
 if(ios&&!app)inst='ios';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;drawInst()});
 setLang(lang);route();load();setInterval(()=>{draw();if(!document.hidden)load()},120000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;load();sndCheck();if(TX.st!=='idle')try{navigator.wakeLock.request('screen').then(w=>{TX.wl=w},()=>{})}catch{}});
+addEventListener('beforeunload',e=>{if(TX.st==='air')e.preventDefault()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

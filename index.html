@@ -26,7 +26,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:start}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body:not(.ed) [data-add]{display:none!important}
 h2.sec{margin:32px 0 8px}
-#events,#people,#photos,#church,#team,#users,#year{padding-top:env(safe-area-inset-top,0px)}
+#events,#people,#photos,#church,#team,#users,#year,#send{padding-top:env(safe-area-inset-top,0px)}
 </style></head><body>
 <style>
 main{flex:1;overflow-y:auto;overflow-x:hidden}
@@ -78,7 +78,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
  <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="mine" hidden></div><div class="bd" id="hb"></div>
   <div class="two"><div><div class="hd"><h2 data-t="soon"></h2><a class="link" href="#events" data-t="all"></a></div><div id="soon"></div></div>
   <div><div class="hd"><h2 data-t="news"></h2><button class="b" data-add="news" data-t="add"></button></div><div id="news"></div></div></div>
-  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.6.1</p></div>
+  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.7</p></div>
 </section>
 <section id="events" hidden><div class="w"><div class="hd"><h1 data-t="events"></h1><button class="b go" data-add="event" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="evhint"></p><a class="b go" id="ylink" href="#year" style="width:100%;margin-bottom:20px" hidden data-t="yT"></a><div id="evs"></div><h2 class="sec" data-t="weekly"></h2><div id="wk"></div></div></section>
 <section id="people" hidden><div class="w"><div class="hd"><h1 data-t="bdays"></h1><button class="b go" data-add="person" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="bdhint"></p><div id="ppl"></div></div></section>
@@ -101,7 +101,13 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
 .yb .nv{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px}
 .yb .nv button{min-width:46px;min-height:44px;text-align:center;font-size:24px;line-height:1}.yb .nv b{min-width:4.2em;text-align:center;font-size:18px}
 .sg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.sg button{min-height:44px;padding:0 16px;font-weight:600}.sg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ym{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px 18px;align-items:start}
+.ytop{display:flex;align-items:center;gap:10px;min-height:46px}.ytop h1{flex:1;font-size:24px}.ytop .go{min-height:44px;width:46px;padding:0;font-size:26px;flex:none}
+.zm{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.zm button{min-width:40px;min-height:44px;text-align:center;font-size:22px;line-height:1}.zm button+button{border-inline-start:1.5px solid var(--line)}.zm button:disabled{opacity:.35}
+@media(max-width:480px){#year .w{padding-top:10px}.yb{gap:7px;margin:6px 0 12px}.yb .nv button{min-width:38px}.yb .nv b{min-width:3em}.sg button{padding:0 10px;font-size:15px}}
+@media(max-width:374px){.sg button{padding:0 6px}.yb .nv button{min-width:32px}.zm button{min-width:36px}}
+.ym{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:22px 18px;align-items:start;touch-action:pan-y}
+.ym.z1{gap:8px 14px}.ym.z1 h3{font-size:clamp(15px,var(--fs),20px);margin:0 0 1px;line-height:20px}.ym.z1 .mg{gap:0 1px;font-size:var(--fs);line-height:var(--dh)}.ym.z1 .mg i{height:var(--dh);border-radius:4px}.ym.z1 .mg .sch{box-shadow:inset 0 -2px #f2c200}.ym.z1 .mg .td{outline-width:1.5px;outline-offset:-1px}.ym.z1 .k.maybe{outline-width:1px;outline-offset:-1px}
+.ym.z3 h3{font-size:24px;margin-bottom:8px}.ym.z3 .mg{gap:4px;font-size:18px;line-height:44px}.ym.z3 .mg i{height:44px;border-radius:9px}
 .ym>button{display:block;width:100%}.ym h3{margin-bottom:4px}
 .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;font-size:13px;text-align:center;line-height:24px}
 .mg i{font-style:normal;border-radius:5px;height:24px}.mg .sch{box-shadow:inset 0 -3px #f2c200}.mg .sun{color:var(--del);font-weight:600}
@@ -126,7 +132,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
 </style>
 <section id="year" hidden><div class="w" id="yr"></div></section>
 <section id="users" hidden><div class="w"><a class="link" href="#church" data-t="back"></a><h1 data-t="users"></h1><div class="two" style="margin-top:16px"><div id="ulist"></div><div id="uinv"></div></div></div></section>
-<section id="team" hidden><div class="w"><a class="link" href="#church" data-t="back"></a><h1 data-t="team"></h1><p class="s" style="margin:8px 0 16px" data-t="teamnote"></p><div id="duty" style="margin-bottom:32px"></div><div class="two"><div id="plan"></div><div id="chk"></div></div>
+<section id="team" hidden><div class="w"><a class="link" href="#church" data-t="back"></a><h1 data-t="team"></h1><p class="s" style="margin:8px 0 16px" data-t="teamnote"></p><div class="bd" id="snd" hidden></div><div id="duty" style="margin-bottom:32px"></div><div class="two"><div id="plan"></div><div id="chk"></div></div>
 <div id="edbox"><h2 class="sec" data-t="editT"></h2><p class="s" data-t="editN"></p><div class="acts"><button class="b" id="edit"></button></div></div></div></section>
 <style>
 .al{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;margin-top:12px}
@@ -135,7 +141,12 @@ main{flex:1;overflow-y:auto;overflow-x:hidden}
 .ph img,.ph video,.ph svg{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
 </style>
 <section id="photos" hidden><div class="w" id="pw"></div></section>
-</main>
+<style>
+.mtr{height:26px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 4px;position:relative}.mtr div{height:100%;width:0;background:#0c8a6b}.mtr i{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.air{display:inline-flex;align-items:center;gap:8px;font-weight:700}.air::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--soft)}.air.on::before{background:#e0341c}
+</style>
+<section id="send" hidden><div class="w" style="max-width:720px"><a class="link" href="#team" data-t="back"></a><h1 id="snT"></h1><div id="snB"></div></div></section>
+</main><audio id="au" playsinline></audio>
 <style>
 nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 12px))}
 nav a{display:grid;justify-items:center;gap:2px;padding:8px 2px;font-size:13px;color:var(--soft);text-decoration:none;min-height:56px}

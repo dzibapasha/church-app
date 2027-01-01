@@ -34,7 +34,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:start}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body:not(.ed) [data-add]:not(.al){display:none!important}
 h2.sec{margin:32px 0 8px}
-#events,#people,#photos,#church,#team,#users,#year,#send,#paste,#past,#mins,#min,#dates,#names,#kids,#kg,#ls,#kid{padding-top:env(safe-area-inset-top,0px)}
+#events,#people,#photos,#church,#team,#users,#year,#send,#paste,#past,#mins,#min,#dates,#inbox,#names,#kids,#kg,#ls,#kid{padding-top:env(safe-area-inset-top,0px)}
 </style></head><body>
 <style>
 main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
@@ -84,12 +84,12 @@ main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 
    <path fill="#ffb562" d="M396 490v-28a10 10 0 0 1 20 0v28zM330 420v-14a5 5 0 0 1 10 0v14zM374 456v-12a5 5 0 0 1 10 0v12zM428 456v-12a5 5 0 0 1 10 0v12z"/></g>
    <path fill="#123558" d="M268 492q-22-30 0-70 22 40 0 70zM492 490q-17-24 0-56 17 32 0 56zM520 492q-13-18 0-42 13 24 0 42z"/>
   </svg>
-  <div><div class="top"><img src="logo.png" alt=""><span id="cname"></span><div class="lg" role="group" aria-label="Язык / Мова / Sprache"><button data-lang="ru" lang="ru" aria-label="Русский">RU</button><button data-lang="uk" lang="uk" aria-label="Українська">UA</button><button data-lang="de" lang="de" aria-label="Deutsch">DE</button></div></div><div id="next"></div></div>
+  <div><div class="top"><img src="logo.png" alt=""><span id="cname"></span><a class="bell" id="bell" href="#inbox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg><i id="bellN" hidden></i></a><div class="lg" role="group" aria-label="Язык / Мова / Sprache"><button data-lang="ru" lang="ru" aria-label="Русский">RU</button><button data-lang="uk" lang="uk" aria-label="Українська">UA</button><button data-lang="de" lang="de" aria-label="Deutsch">DE</button></div></div><div id="next"></div></div>
  </div>
- <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="mine" hidden></div><div class="bd" id="hb"></div>
+ <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="nots" hidden></div><div class="bd" id="pushB" hidden></div><div class="bd" id="mine" hidden></div><div class="bd" id="hb"></div>
   <div class="two"><div><div class="hd"><h2 data-t="soon"></h2><a class="link" href="#events" data-t="all"></a></div><div id="soon"></div></div>
   <div><div class="hd"><h2 data-t="news"></h2><button class="b" data-add="news" data-t="add"></button></div><div id="news"></div></div></div><div id="pastB" style="margin-top:32px" hidden></div>
-  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.14</p></div>
+  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.15</p></div>
 </section>
 <section id="events" hidden><div class="w"><div class="hd"><h1 data-t="events"></h1><button class="b go" data-add="event" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="evhint"></p><a class="b go" id="ylink" href="#year" style="width:100%;margin-bottom:20px" hidden data-t="yT"></a><a class="link" id="plink" href="#paste" style="margin:-10px 0 10px" hidden data-t="pT"></a><div id="evP" class="acts" style="margin:0 0 18px"></div><div id="evs"></div><h2 class="sec" data-t="weekly"></h2><div id="wk"></div></div></section>
 <section id="people" hidden><div class="w"><div class="hd"><h1 data-t="bdays"></h1></div><p class="s" style="margin-bottom:16px" data-t="bdhint"></p><div class="acts" id="bdA" style="margin:0 0 18px" hidden><a class="b go" href="#bpaste" data-t="bdL"></a><button class="b al" data-add="person" data-t="bdO"></button></div><input id="bq" type="search" autocomplete="off" style="margin:0 0 14px" hidden><div id="ppl"></div></div></section>
@@ -178,6 +178,13 @@ main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 
 .kst{position:sticky;bottom:0;background:var(--bg);font-weight:600;padding:10px 0;min-height:44px;margin-top:8px}.kst:empty{visibility:hidden}
 .kl{display:flex;gap:14px;border-top:1px solid var(--line);padding:12px 0;align-items:flex-start}.kl .g2{overflow-wrap:anywhere}.kx{color:var(--del)}.kgr{font-size:24px;line-height:1.3;flex:none}.kgr.st{font-size:18px;color:#c77d00}
 </style>
+<style>
+.hero .bell{position:relative;flex:none;width:44px;height:44px;border-radius:12px;background:#0d3565;color:#fff;display:flex;align-items:center;justify-content:center}.hero .bell svg{position:static;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bell i{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:#c9401c;color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:22px;text-align:center;padding:0 5px}
+.nt{display:block;border-top:1px solid var(--line);padding:12px 0;color:inherit;text-decoration:none;overflow-wrap:anywhere}.nt b,.nt span,.nt small{display:block}.nt b{font-weight:600}.nt span{white-space:pre-line}.nt small{color:var(--soft);font-size:14px;margin-top:2px}.nt.new{padding-inline-start:14px;box-shadow:inset 4px 0 0 var(--act)}
+@media(max-width:360px){.top{gap:6px}.top img{width:36px;height:36px}.lg button{min-width:34px;font-size:14px}.hero .bell{width:40px}.top span{font-size:15px}}
+.air.ok1.on::before{background:#0c8a6b}
+</style>
+<section id="inbox" hidden><div class="w" style="max-width:760px"><a class="link" href="#home" data-t="back"></a><h1 id="inH"></h1><div id="inB"></div></div></section>
 <section id="dates" hidden><div class="w" style="max-width:760px"><a class="link" href="#events" data-t="back"></a><h1 id="dtH"></h1><div id="dtB"></div></div></section>
 <section id="kids" hidden><div class="w" style="max-width:760px"><a class="link" href="#church" data-t="back"></a><h1 id="kH"></h1><div id="kB"></div></div></section>
 <section id="kg" hidden><div class="w" style="max-width:760px"><a class="link" href="#kids" data-t="back"></a><div id="kgB"></div></div></section>
@@ -230,13 +237,8 @@ label{display:block;margin-top:14px;font-weight:500;font-size:15px}
 input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;appearance:none}
 textarea{min-height:120px;resize:vertical}
 dialog .del{color:var(--del);margin-inline-start:auto}
-#push{position:fixed;z-index:9;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:440px;margin:auto;background:#f4f6f9;color:#12233a;border-radius:20px;padding:14px 16px;box-shadow:0 10px 40px #0006;animation:dn .35s ease-out}
-#push .s{color:#51637a;font-size:13px;display:flex;justify-content:space-between;align-items:center}
-#push button{min-height:44px;padding:0 6px;color:#17508f;font-weight:600}
-@keyframes dn{from{transform:translateY(-130%)}}
 </style>
 <dialog id="dlg"><form id="frm"></form></dialog>
-<div id="push" role="status" hidden></div>
 <script src="config.js"></script>
 <script src="supabase.js"></script>
 <script src="schedule.js"></script>

@@ -12,3 +12,4 @@
 - звук из зала: `#send` передаёт с Mac, раздел «Операторам» слушает. Звук идёт напрямую (WebRTC), база только сводит устройства: функции `audio_*`
 - `files.js` достаёт текст из PDF, Word и txt прямо на устройстве; `pdf.min.js` и `pdf.worker.min.js` это pdf.js 3.11.174 (Apache 2.0, `pdf-LICENSE.txt`), грузится только при выборе PDF
 - даты региона и Европы: `layers`, `layer_events`; детские группы: `kgroups`, `kg_teachers`, `kids`, `kid_parents`, `lessons`, `marks` (в кэш телефона не пишутся); фото: `albums`, `photos` и закрытое хранилище `photos`
+- уведомления: база записывает правки в `app.changes`, `app.push_tick()` раз в минуту (pg_cron) складывает их и напоминания в `notices` и зовёт функцию `push` (код в `supabase/push.ts`); ключи лежат только в базе, подписки телефонов в `push_subs`

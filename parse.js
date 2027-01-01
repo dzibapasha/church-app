@@ -6,7 +6,10 @@ function parseSchedule(text,opt){
  const mon=w=>{w=w.toLowerCase().replace(/\.$/,'');if(!MW.test(w))return 0;return MON.findIndex(r=>r.test(w))+1};
  const WD='(?:понедельник|вторник|сред[ауы]|четверг|пятниц[ауы]|суббот[ауы]|воскресень[ея]|понеділок|вівторок|серед[ауи]|четвер|п.?ятниц[яюі]|субот[ауи]|неділ[яюі]|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|пн|вт|ср|чт|пт|сб|вс|нд|mo|di|mi|do|fr|sa|so)\\.?';
  const today=opt&&opt.today||new Date(),p2=n=>String(n).padStart(2,'0'),iso=(y,m,d)=>y+'-'+p2(m)+'-'+p2(d),real=(y,m,d)=>m>=1&&m<=12&&d>=1&&d<=new Date(y,m,0).getDate();
- const ctx={m:0,y:0,bd:!!(opt&&opt.bday)},items=[],bad=[];
+ const ctx={m:0,y:0,bd:!!(opt&&opt.bday)},items=[],bad=[],head=[],com={t1:'',t2:''};
+ // общие слова для всего списка: «все занятия с 17:00 до 18:00», номера строк, знаки отмены
+ const ALL=/(^|[^\p{L}])(все|всі|усі|кажд\p{L}*|кожн\p{L}*|alle|jeweils|immer|завжди|всегда)(?!\p{L})/iu,NEG=/[\u274c\u{1f6ab}\u26d4\u2716\u2717\u2718\u{1f6d1}\u{1f645}]/u,SCH=/занят|занять|урок|школ|учб|учеб|навч|unterricht|schul|stunde/iu;
+ const NO=/(^|[^\p{L}])(нет|немає|нема|не\s+буд\p{L}*|не\s+проводит\p{L}*|не\s+проводят\p{L}*|без|вихідн\p{L}*|выходн\p{L}*|канікул\p{L}*|каникул\p{L}*|пропуск\p{L}*|перерв\p{L}*|перерыв\p{L}*|kein\p{L}*|ferien|frei|entfällt)(?!\p{L})/iu;
  const yearFor=(m,d)=>{if(ctx.y)return ctx.y;if(opt&&opt.year)return opt.year;let y=today.getFullYear();const dt=()=>+new Date(y,m-1,d);if(dt()<+today-7*864e5)y++;const pr=items.length&&items[items.length-1].d1;if(pr&&dt()<+new Date(pr)-60*864e5)y++;return y};
  const doc=/[іїєґ]/i.test(text)?'uk':/[а-я]/i.test(text)?'ru':'de';
  const BD=/день\s+рожд|дни\s+рожд|день\s+народж|дні\s+народж|geburtstag|(^|[^\p{L}])др([^\p{L}]|$)/iu,OFF=/отмен|скасов|не\s+будет|не\s+буде|нет\s+(собрани|служени|богослуж)|немає\s+(зібран|служін|богослуж)|fällt\s+aus|abgesagt|entfällt/iu;
@@ -44,12 +47,14 @@ function parseSchedule(text,opt){
   const v=Object.keys(t);o.titles=v.length>1?t:v.length?t[v[0]]:'';o.title=t[opt&&opt.lang]||t.ru||t.uk||t.de||'';o.note=N.join('\n');
   const w=A.join(' ')+' '+(F?F.slice(1).join(' '):'');o.kind=/evangel|гост|євангел|евангел|gäste/i.test(w+' '+o.note)&&!F?'guests':F||/праздн|свят|рожд|різдв|weihn|ostern|ювіл|юбил|jubil|вечер[яи]|abendmahl|psalmfest|псалм/i.test(w)?'feast':/семин|семін|seminar|школ|schul|навчан/i.test(w)?'study':/супруг|подруж|сем[ье]|сім|ehe|famil/i.test(w)?'family':/молод|дит|дет|jugend|kinder|лагер|табір|camp/i.test(w)?'youth':'other';
   if(o.type==='book'&&SVC.test(o.title)&&o.t1&&o.d1===o.d2&&o.d1)o.type='event'};
- for(const raw0 of String(text||'').replace(/\r/g,'').split('\n')){const raw=raw0.replace(/[❓❔⁉]\ufe0f?/gu,'?'),pin=PIN.test(raw);const line=raw.replace(/[\t\u00a0]+/g,' ').replace(/[\u2060\ufe0f\u200b-\u200d]|\p{Extended_Pictographic}/gu,'').trim();
+ for(const raw0 of String(text||'').replace(/\r/g,'').split('\n')){const raw=raw0.replace(/[❓❔⁉]\ufe0f?/gu,'?'),pin=PIN.test(raw),neg=NEG.test(raw);let line=raw.replace(/[\t\u00a0]+/g,' ').replace(/[\u2060\ufe0f\u200b-\u200d]|\p{Extended_Pictographic}/gu,'').trim();
+  // «1)», «*3)», «4.» в начале строки это номер, а не название
+  {const q=line.replace(/^[\s*•·_-]*\d{1,3}\s*\)[\s*_]*/,'').replace(/^[\s*•·_-]*\d{1,3}\.\s+(?=\d{1,2}\s?[.\/]\s?\d{1,2})/,'');if(q!==line&&(opt&&opt.bday?0:dates(q).length))line=q.trim()}
   if(!line){gap=true;continue}if(/^\?+$/.test(line)){if(last)last.maybe=true;continue}if(!/[\p{L}\d]/u.test(line)){last=null;gap=true;continue}
   if(pin||gap&&last&&last.lines)last=null;const fresh=gap;gap=false;
   // строка из одного месяца: «Февраль 2027» или из одного года
   const hd=line.replace(/[*#:_|–—-]+/g,' ').trim().match(/^(\p{L}{3,})\.?\s*(\d{4})?\s*(г\.?|года|р\.?|року)?$/u);if(hd&&mon(hd[1])){ctx.m=mon(hd[1]);if(hd[2])ctx.y=+hd[2];continue}
-  const yo=line.match(/^\D{0,12}(20[2-4]\d)\s*(год|рік|jahr|г\.?|р\.?)?\W*$/iu);if(yo&&!dates(line).length){ctx.y=+yo[1];ctx.m=0;continue}
+  const yo=line.match(/^\D{0,12}(20[2-4]\d)\s*(год|рік|jahr|г\.?|р\.?)?\W*$/iu);if(yo&&!dates(line).length){ctx.y=+yo[1];ctx.m=0;if(!items.length)head.push(line);continue}
   let D=dates(line),R=[],s=line;
   if(D.length){for(let k=0;k<D.length;k++){const a=D[k],b=D[k+1];const mid=b?line.slice(a.e,b.i):'';
     if(b&&new RegExp('^\\s*(?:г\\.?|р\\.?)?\\s*(?:(?:в|о|um)?\\s*\\d{1,2}[:.]\\d{2}\\s*)?(?:-|–|—|до|по|bis|zum)\\s*(?:'+WD+',?\\s*)?$','iu').test(mid)){R.push([a,b]);k++;continue}
@@ -60,6 +65,7 @@ function parseSchedule(text,opt){
   if(!R.length){const T=times(line);
     if(BD.test(line)&&!/\d/.test(line)){ctx.bd=true;continue}
     if(opt&&opt.bday){if(/:\s*$/.test(line))continue;if(last&&!last.title&&!pend){last.title=clean(line);continue}if(pend)bad.push(pend);pend=line;continue}
+    if(!pin&&(T.length&&ALL.test(line)||!items.length&&!last&&!pend)){const y=line.match(/(?:^|\D)(20[2-4]\d)(?!\d)/);if(y&&!items.length){ctx.y=+y[1]}const h=line.match(/(?:^|[^\d.:])(\d{1,2})\s*(?:-|–|—|bis|до|по)\s*(\d{1,2})\s*(?:uhr|час|ч(?!\p{L})|год)/iu);if(h&&+h[1]<+h[2]&&+h[2]<24&&!com.t1){com.t1=tt(h[1]);com.t2=tt(h[2])}else if(T.length&&!com.t1){com.t1=T[0].t;com.t2=T[1]&&T[1].t>T[0].t?T[1].t:''}head.push(line);continue}
     if(/:\s*$/.test(line)||/^#/.test(line)){ctx.bd=false;continue}
     if(pin){start(clean(cut(line,T)),line);if(T.length){last.t1=T[0].t;last.t2=T[1]?T[1].t:''}continue}
     if(last&&last.type!=='bday'){const tx=clean(cut(line,T));if(T.length&&last.t1&&last.d1===last.d2&&tx&&!last.lines){last=push({d1:last.d1,d2:last.d2,t1:T[0].t,t2:T[1]?T[1].t:'',title:tx},line);continue}
@@ -71,9 +77,11 @@ function parseSchedule(text,opt){
   const wm=R[0]&&(line.slice(0,R[0][0].i).match(new RegExp('('+WD+')[\\s,(]*$','iu'))||line.slice(R[0][1].e).match(new RegExp('^[\\s,(]*('+WD+')(?=[\\s,)]|$)','iu'))),wd=wm?[/^(вос|вс|неді|нд|sonn|so)/i,/^(пон|пн|mon|mo)/i,/^(вто|вів|вт|di)/i,/^(сре|ср|сер|mit|mi)/i,/^(чет|чт|don|do)/i,/^(п.?ят|пт|fr)/i,/^(суб|сб|sam|sa)/i].findIndex(r=>r.test(wm[1])):-1;
   for(const [a,b] of R){let y2=b.y||a.y||yearFor(b.m,b.d),y1=a.y||(b.y?(a.m>b.m?y2-1:y2):yearFor(a.m,a.d));if(!b.y&&(b.m<a.m||b.m===a.m&&b.d<a.d))y2=y1+1;else if(!b.y)y2=y1;
    if(!real(y1,a.m,a.d)||!real(y2,b.m,b.d)){bad.push(line);continue}const d1=iso(y1,a.m,a.d),d2=iso(y2,b.m,b.d);if(d2<d1){bad.push(line);continue}
-   push({d1,d2,t1:T[0]?T[0].t:'',t2:T[1]?T[1].t:'',title:ttl},line);last=items[items.length-1];if(pend){if(last.title)bad.push(pend);else last.title=clean(pend);pend=''}const q=d1.split('-').map(Number);if(wd>=0&&new Date(q[0],q[1]-1,q[2]).getDay()!==wd)last.wd=true;if(alt){last.alt=alt;last.maybe=true}}
+   push({d1,d2,t1:T[0]?T[0].t:'',t2:T[1]?T[1].t:'',title:ttl},line);last=items[items.length-1];if(neg){last.type='skip';last.neg=true}if(pend){if(last.title)bad.push(pend);else last.title=clean(pend);pend=''}const q=d1.split('-').map(Number);if(wd>=0&&new Date(q[0],q[1]-1,q[2]).getDay()!==wd)last.wd=true;if(alt){last.alt=alt;last.maybe=true}}
  }
  if(pend)bad.push(pend);
+ // «занятий нет», «канікули» рядом с датой в учебном плане значит, что занятия в этот день нет
+ const school=SCH.test(head.join(' '));if(school)for(const o of items)if(o.type==='book'&&NO.test([o.line,...(o.lines||[])].join(' ')))o.type='skip';
  for(const o of items){if(o.t2&&o.d1===o.d2&&o.t2<=o.t1)o.t2='';finish(o)}
- return{items,bad}}
+ return{items,bad,head,school,common:com}}
 if(typeof module!=='undefined')module.exports=parseSchedule;

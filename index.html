@@ -4,10 +4,17 @@
 <meta name="claude:search" content="Пробная версия приложения церкви в Бекуме: расписание богослужений, занятия недели, дни рождения, альбомы, контакты и раздел для операторов. Интерфейс на русском, украинском и немецком. Синее утреннее небо с белой часовней, вкладки внизу.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
+window.__er=[];addEventListener('error',function(e){__er.push({m:String(e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0)})});addEventListener('unhandledrejection',function(e){var r=e.reason;__er.push({m:'promise: '+String(r&&(r.stack||r.message)||r).slice(0,600)})});
+addEventListener('load',function(){setTimeout(function(){if(window.__ok)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;top:0;overflow:auto;background:#fff;color:#12233a;padding:60px 20px;font:17px/1.5 system-ui,sans-serif;z-index:99';d.innerText='Приложение не открылось на этом устройстве.\n\nЗакройте его и откройте снова. Если не помогло, обновите систему телефона и отправьте этот экран администратору.\n\nЗастосунок не відкрився. Закрийте його й відкрийте знову.\n\nDie App startet auf diesem Gerät nicht. Bitte schließen und neu öffnen.\n\n'+navigator.userAgent+'\n'+__er.map(function(x){return x.m}).join('\n');document.body.appendChild(d)},6000)});
+</script>
+<script>
 // iPad при возврате из другого приложения раздувает страницу. В установленном приложении масштаб закреплён, в браузере увеличивать можно
 (()=>{const m=document.querySelector('meta[name=viewport]'),base=m.content,app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;if(!app)return;
 const lock=base+',minimum-scale=1,maximum-scale=1';m.content=lock;
 const fix=()=>{const v=window.visualViewport;if(document.hidden||!v||Math.abs(v.scale-1)<.01)return;m.content=base+',minimum-scale=1,maximum-scale=1.001';requestAnimationFrame(()=>{m.content=lock;scrollTo(0,0)})};
+const still=()=>{const a=document.activeElement,v=window.visualViewport;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if(scrollY||v&&v.offsetTop>1)scrollTo(0,0)};
+let lt=0,lx=0,ly=0;document.addEventListener('touchend',e=>{const c=e.changedTouches[0],n=Date.now(),d=n-lt<380&&Math.hypot(c.clientX-lx,c.clientY-ly)<40;lt=n;lx=c.clientX;ly=c.clientY;if(d&&!e.touches.length&&!e.target.closest('button,a,input,select,textarea,label,summary'))e.preventDefault();setTimeout(still,350)},{passive:false});
+addEventListener('scroll',still);if(window.visualViewport)visualViewport.addEventListener('scroll',still);document.addEventListener('focusout',()=>{setTimeout(still,300);setTimeout(still,900)});
 let T=[];const back=()=>{T.forEach(clearTimeout);T=[0,120,400,1000].map(t=>setTimeout(fix,t))};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)back()});addEventListener('pageshow',back);addEventListener('focus',back);if(window.visualViewport)visualViewport.addEventListener('resize',back)})();
 </script>
@@ -20,7 +27,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)back()});a
 :root{color-scheme:light;--bg:#fff;--ink:#12233a;--soft:#51637a;--line:#dbe3ec;--blue:#17508f;--tint:#ffeddd;--act:#c9401c;--card:#fff;--del:#b02a0c;--good:#0c6a5b;--kf:#b5179e;--ks:#1d63c4;--kg:#9a5b00;--ky:#0f7b5f;--km:#7c3aed;--ko:#5b6b80;--kr:#8a4b1f;--ke:#0a6f8f;--vac:#fdf0bd;--vac2:#fef8df;--seg:#e9edf2;--segon:#fff;}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1a2b;--ink:#eef4fb;--soft:#a9bbd0;--line:#25384f;--blue:#8fc1f5;--tint:#3a2a26;--card:#15263b;--del:#ff9d82;--good:#6fd3bf;--kf:#f58be0;--ks:#86b9ff;--kg:#eab35a;--ky:#5fd6b0;--km:#c0a2ff;--ko:#b4c1d1;--kr:#e0a878;--ke:#6cc7e6;--vac:#4a4220;--vac2:#2a2b26;--seg:#22334a;--segon:#45597a;}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0d1a2b;--ink:#eef4fb;--soft:#a9bbd0;--line:#25384f;--blue:#8fc1f5;--tint:#3a2a26;--card:#15263b;--del:#ff9d82;--good:#6fd3bf;--kf:#f58be0;--ks:#86b9ff;--kg:#eab35a;--ky:#5fd6b0;--km:#c0a2ff;--ko:#b4c1d1;--kr:#e0a878;--ke:#6cc7e6;--vac:#4a4220;--vac2:#2a2b26;--seg:#22334a;--segon:#45597a;}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html,body{height:100%;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
 h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.05}h2{font-size:22px;line-height:1.2}h3{font-size:17px;line-height:1.3}
@@ -34,7 +41,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:start}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body:not(.ed) [data-add]:not(.al){display:none!important}
 h2.sec{margin:32px 0 8px}
-#events,#people,#photos,#church,#team,#users,#year,#send,#paste,#past,#mins,#min,#dates,#inbox,#names,#kids,#kg,#ls,#kid{padding-top:env(safe-area-inset-top,0px)}
+#events,#people,#photos,#church,#team,#users,#year,#send,#paste,#past,#mins,#min,#dates,#inbox,#probs,#names,#kids,#kg,#ls,#kid{padding-top:env(safe-area-inset-top,0px)}
 </style></head><body>
 <style>
 main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
@@ -89,7 +96,7 @@ main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 
  <div class="w"><div class="bd" id="inst" hidden></div><div class="bd" id="nots" hidden></div><div class="bd" id="pushB" hidden></div><div class="bd" id="mine" hidden></div><div class="bd" id="hb"></div>
   <div class="two"><div><div class="hd"><h2 data-t="soon"></h2><a class="link" href="#events" data-t="all"></a></div><div id="soon"></div></div>
   <div><div class="hd"><h2 data-t="news"></h2><button class="b" data-add="news" data-t="add"></button></div><div id="news"></div></div></div><div id="pastB" style="margin-top:32px" hidden></div>
-  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> 0.15</p></div>
+  <p class="note"><span data-t="note"></span><br><span data-t="ver"></span> <span id="ver">0.16</span>. <button class="link" data-prb style="font-size:14px;min-height:40px"></button></p></div>
 </section>
 <section id="events" hidden><div class="w"><div class="hd"><h1 data-t="events"></h1><button class="b go" data-add="event" data-t="add"></button></div><p class="s" style="margin-bottom:16px" data-t="evhint"></p><a class="b go" id="ylink" href="#year" style="width:100%;margin-bottom:20px" hidden data-t="yT"></a><a class="link" id="plink" href="#paste" style="margin:-10px 0 10px" hidden data-t="pT"></a><div id="evP" class="acts" style="margin:0 0 18px"></div><div id="evs"></div><h2 class="sec" data-t="weekly"></h2><div id="wk"></div></div></section>
 <section id="people" hidden><div class="w"><div class="hd"><h1 data-t="bdays"></h1></div><p class="s" style="margin-bottom:16px" data-t="bdhint"></p><div class="acts" id="bdA" style="margin:0 0 18px" hidden><a class="b go" href="#bpaste" data-t="bdL"></a><button class="b al" data-add="person" data-t="bdO"></button></div><input id="bq" type="search" autocomplete="off" style="margin:0 0 14px" hidden><div id="ppl"></div></div></section>
@@ -171,10 +178,20 @@ main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 
 .uh{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;min-height:60px}.uh>span{flex:1;overflow-wrap:anywhere}.uh b{display:block;font-size:17px;font-weight:600}.uh svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.up.on .uh svg{transform:rotate(90deg)}
 .us{padding:0 14px 12px}.us .al1{min-height:54px;padding:4px 0;font-size:16px}.us .al1>span:first-child{flex:0 0 42%}.us .al1 select,.us .al1>.s{flex:1;width:auto;min-width:0;margin:0}.us .rm{color:var(--del);font-weight:600;min-height:48px;display:block;width:100%;border-top:1px solid var(--line);padding-top:10px}
 #uinv summary{list-style:none;cursor:pointer}#uinv summary::-webkit-details-marker{display:none}
-.kr{border-top:1px solid var(--line);padding:12px 0 14px}.kr h3{margin-bottom:8px}.kr input{margin-top:10px}.kr .link{min-height:40px;margin-bottom:-8px}
-.kp,.kg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.kg{margin-top:8px}.kg.g12{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}.kc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.kp button,.kg button,.kc button{min-height:44px;padding:0 4px;border-radius:10px;background:var(--seg);text-align:center;font-weight:500;font-size:15px;overflow-wrap:anywhere}.kc button{padding:0 14px}
-.kr button[aria-pressed=true]{background:#17508f;color:#fff;font-weight:700}.kr .p-y[aria-pressed=true]{background:#0c6a5b}.kr .p-n[aria-pressed=true]{background:#b02a0c}.kr .p-l[aria-pressed=true]{background:#8a5200}.kr .p-e[aria-pressed=true]{background:#51637a}.kr .chk[aria-pressed=true]::before{content:"✓ "}
+.gh{font-size:clamp(24px,7vw,32px)}.gt{margin:14px 0 4px;display:grid;grid-template-columns:repeat(4,auto)}.gt button{padding:0 6px;min-height:42px;font-size:15px}
+.gc{display:block;border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:16px;margin:12px 0;color:inherit;text-decoration:none}.gc h3{font-size:20px}.gc .b{margin-top:12px;width:100%}
+.jd{display:flex;align-items:center;justify-content:space-between;margin:4px -8px 0}.jd label{position:relative;flex:1;text-align:center;margin:0;padding:6px 0;min-height:52px}.jd b{display:block;font-size:19px;line-height:1.25}.jd .s{font-weight:400;font-size:14px}.jd input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;min-height:0;padding:0}
+.jt{display:block;width:100%;text-align:center;padding:8px 12px;min-height:44px;border-radius:12px;background:var(--seg);overflow-wrap:anywhere}.jt b,.jt span{display:block}.lk1{color:var(--blue);font-weight:600}
+.ja{display:flex;width:100%;min-height:44px;margin:10px 0 0}.jl{margin-top:10px;border-bottom:1px solid var(--line)}.jf{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}.jf button{min-height:40px;padding:0 12px;border-radius:21px;border:1.5px solid var(--line);font-weight:500;font-size:15px}.jf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}.jf small{opacity:.7;font-size:13px}
+.jh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-top:10px}.jh .b{flex:none;min-height:42px}
+.jr{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);min-height:52px;padding:3px 0}.jr.nt1{display:block;padding:10px 0}.jn{flex:1;min-width:0;overflow-wrap:anywhere;color:inherit;text-decoration:none;font-weight:600;line-height:1.25;display:flex;gap:8px;align-items:baseline}.jn i{font-style:normal;font-weight:400;font-size:13px;color:var(--soft);min-width:16px;text-align:end}
+.jb{flex:none;display:flex;gap:5px;align-items:center}.jb button{min-width:50px;height:44px;padding:0 3px;border-radius:10px;background:var(--seg);text-align:center;font-size:13px;font-weight:500}.jb.n3 button{min-width:54px}.jb .gr{min-width:40px;font-size:17px}.jb.n6 .gr{min-width:34px}.jb .yes{min-width:84px;font-size:16px}.jb select{width:88px;margin:0}
+.jb [aria-pressed=true]{color:#fff;font-weight:700;background:#17508f}.jb .p-y[aria-pressed=true],.jb .b-3[aria-pressed=true],.jb .yes[aria-pressed=true]{background:#0c6a5b}.jb .p-n[aria-pressed=true],.jb .b-1[aria-pressed=true]{background:#b02a0c}.jb .p-l[aria-pressed=true],.jb .b-2[aria-pressed=true]{background:#8a5200}.jb .p-e[aria-pressed=true]{background:#51637a}
+.fc{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:middle}.b-3{color:var(--good)}.b-2{color:var(--kg)}.b-1{color:var(--del)}.lf{display:inline-flex;align-items:center;gap:5px;margin-inline-end:12px}.lf .fc{width:20px;height:20px}
+@media(max-width:374px){.jb button{min-width:43px;font-size:12px}.jb .gr{min-width:34px}.jr{gap:6px}.jn i{display:none}.gt button{font-size:14px}}
+.jw{overflow-x:auto;margin:12px -16px 0;padding:0 16px;-webkit-overflow-scrolling:touch}.jw table{border-collapse:separate;border-spacing:0;font-size:16px}.jw th,.jw td{border-bottom:1px solid var(--line);text-align:center;min-width:46px;height:44px;padding:0 2px;font-weight:500}.jw thead th{font-size:13px;font-weight:400;color:var(--soft);height:52px}.jw thead button{width:100%;min-height:48px;text-align:center;font-size:13px;color:var(--blue)}.jw thead b{display:block;font-size:17px}
+.jw .j1{position:sticky;left:-16px;background:var(--bg);text-align:start;padding:0 10px 0 16px;min-width:124px;max-width:150px;z-index:1;border-inline-end:1px solid var(--line)}.jw .j1 a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;display:block}.jw .j2{font-weight:700;border-inline-start:1px solid var(--line);padding:0 8px;white-space:nowrap}.c-y{color:var(--good);font-weight:700}.c-n{color:var(--del);font-weight:700}.c-l{color:var(--kg);font-weight:700}.c-e,.cn{color:var(--soft)}
+.kl1 svg{width:20px;height:20px;stroke:var(--soft)}.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin-top:16px}.tl div{background:var(--seg);border-radius:14px;padding:10px 6px;text-align:center}.tl b{display:block;font-size:20px;line-height:1.4}.tl .s{font-size:12px}
 .kst{position:sticky;bottom:0;background:var(--bg);font-weight:600;padding:10px 0;min-height:44px;margin-top:8px}.kst:empty{visibility:hidden}
 .kl{display:flex;gap:14px;border-top:1px solid var(--line);padding:12px 0;align-items:flex-start}.kl .g2{overflow-wrap:anywhere}.kx{color:var(--del)}.kgr{font-size:24px;line-height:1.3;flex:none}.kgr.st{font-size:18px;color:#c77d00}
 </style>
@@ -185,6 +202,7 @@ main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 
 .air.ok1.on::before{background:#0c8a6b}
 </style>
 <section id="inbox" hidden><div class="w" style="max-width:760px"><a class="link" href="#home" data-t="back"></a><h1 id="inH"></h1><div id="inB"></div></div></section>
+<section id="probs" hidden><div class="w" style="max-width:760px"><a class="link" href="#church" data-t="back"></a><h1 id="prH"></h1><div id="prB"></div></div></section>
 <section id="dates" hidden><div class="w" style="max-width:760px"><a class="link" href="#events" data-t="back"></a><h1 id="dtH"></h1><div id="dtB"></div></div></section>
 <section id="kids" hidden><div class="w" style="max-width:760px"><a class="link" href="#church" data-t="back"></a><h1 id="kH"></h1><div id="kB"></div></div></section>
 <section id="kg" hidden><div class="w" style="max-width:760px"><a class="link" href="#kids" data-t="back"></a><div id="kgB"></div></div></section>

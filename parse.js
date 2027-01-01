@@ -6,7 +6,7 @@ function parseSchedule(text,opt){
  const mon=w=>{w=w.toLowerCase().replace(/\.$/,'');if(!MW.test(w))return 0;return MON.findIndex(r=>r.test(w))+1};
  const WD='(?:понедельник|вторник|сред[ауы]|четверг|пятниц[ауы]|суббот[ауы]|воскресень[ея]|понеділок|вівторок|серед[ауи]|четвер|п.?ятниц[яюі]|субот[ауи]|неділ[яюі]|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|пн|вт|ср|чт|пт|сб|вс|нд|mo|di|mi|do|fr|sa|so)\\.?';
  const today=opt&&opt.today||new Date(),p2=n=>String(n).padStart(2,'0'),iso=(y,m,d)=>y+'-'+p2(m)+'-'+p2(d),real=(y,m,d)=>m>=1&&m<=12&&d>=1&&d<=new Date(y,m,0).getDate();
- const ctx={m:0,y:0,bd:false},items=[],bad=[];
+ const ctx={m:0,y:0,bd:!!(opt&&opt.bday)},items=[],bad=[];
  const yearFor=(m,d)=>{if(ctx.y)return ctx.y;if(opt&&opt.year)return opt.year;let y=today.getFullYear();const dt=()=>+new Date(y,m-1,d);if(dt()<+today-7*864e5)y++;const pr=items.length&&items[items.length-1].d1;if(pr&&dt()<+new Date(pr)-60*864e5)y++;return y};
  const doc=/[іїєґ]/i.test(text)?'uk':/[а-я]/i.test(text)?'ru':'de';
  const BD=/день\s+рожд|дни\s+рожд|день\s+народж|дні\s+народж|geburtstag|(^|[^\p{L}])др([^\p{L}]|$)/iu,OFF=/отмен|скасов|не\s+будет|не\s+буде|нет\s+(собрани|служени|богослуж)|немає\s+(зібран|служін|богослуж)|fällt\s+aus|abgesagt|entfällt/iu;
@@ -29,10 +29,10 @@ function parseSchedule(text,opt){
   do{a=s;s=s.replace(adj,'$1'+X).replace(adj2,X).replace(new RegExp('(^|[\\s,('+X+'])(с|со|з|із|в|во|о|об|от|від|до|по|на|и|та|і|am|um|ab|von|vom|bis|den|und|zum)\\s*'+X,'iu'),'$1'+X).replace(new RegExp(X+'\\s*(года|году|г\\.|р\\.|року|рік|uhr)(?!\\p{L})','iu'),X).replace(new RegExp(X+'[\\s,.–—-]*'+X,'u'),X)}while(a!==s);
   return s.replace(new RegExp(X,'g'),' ').replace(/\(\s*\)/g,' ').replace(/\s+/g,' ').replace(/\s+([,.;:!])/g,'$1').replace(/^[\s\-–—:;,.|•*·)\]]+|[\s\-–—:;,|•*·(\[]+$/g,'').replace(/[\s,]+(начало|початок|beginn)$/iu,'').trim()};
  const push=(o,line)=>{let s=o.title;const q=/\?/.test(s);if(q)s=s.replace(/\s*\(?\?+\)?/g,'').trim();const r=s.match(RESP);if(r){o.resp=r[1].trim();s=clean(s.replace(RESP,' '))}
-  const off=OFF.test(line);o.title=s;o.maybe=q;o.away=AWAY.test(line);o.note='';o.resp=o.resp||'';o.line=line;o.type=off?'skip':(ctx.bd&&!o.t1||BD.test(line))?'bday':SVC.test(s)&&o.t1&&o.d1===o.d2?'event':'book';
-  if(o.type==='bday')o.title=clean(s.replace(/день\s+рождения|дни\s+рождения|день\s+народження|дні\s+народження|hat\s+geburtstag|geburtstag|(^|\s)др(?=\s|$|[:.-])/giu,' ')).replace(/^у\s+/iu,'');items.push(o);return o};
+  const off=OFF.test(line);o.title=s;o.maybe=q;o.away=AWAY.test(line);o.note='';o.resp=o.resp||'';o.line=line;o.type=opt&&opt.bday?'bday':off?'skip':(ctx.bd&&!o.t1||BD.test(line))?'bday':SVC.test(s)&&o.t1&&o.d1===o.d2?'event':'book';
+  if(o.type==='bday')o.title=clean(s.replace(/день\s+рождения|дни\s+рождения|день\s+народження|дні\s+народження|hat\s+geburtstag|geburtstag|(^|\s)др(?=\s|$|[:.-])/giu,' ')).replace(/^у\s+/iu,'').replace(/^\d{1,3}\s*[.)]\s*(?=\p{L})/u,'').replace(/[\s,]+(г\.?\s?р\.?|р\.?\s?н\.?|geb\.?)$/iu,'').replace(/[\s,(]+(19|20)\d\d\)?$/,'');items.push(o);return o};
  const PART=/хор|анс(амб|\.|\s|$|\()|оркестр|(^|\s)нш(\s|$)|груп|особист|сімейн|личн|семейн|проводит|соло|дует|дуэт|chor(\s|$)|ensemble|gruppe/iu,PIN=/^\s*(?:📌|📍|🔹|🔸|🔶|🔷|👉|✅|▪|◾|⏰|🗓|📅)/u;
- let last=null,gap=false;const start=(title,line)=>{const q=push({d1:'',d2:'',t1:'',t2:'',title},line);last=q;return q};
+ let last=null,gap=false,pend='';const start=(title,line)=>{const q=push({d1:'',d2:'',t1:'',t2:'',title},line);last=q;return q};
 
  // название может стоять двумя строками на двух языках, хоры и группы идут в заметку
  const CY=/[\p{Script=Cyrillic}]/u,tidy=x=>clean(x.replace(/\s*\?+/g,'')).replace(/\.$/,'').replace(/^\p{Ll}/u,c=>c.toUpperCase()),lg=x=>/[іїєґ]/i.test(x)?'uk':/[ыэъё]/i.test(x)?'ru':'';
@@ -59,6 +59,7 @@ function parseSchedule(text,opt){
   else if(ctx.m){const m=line.match(new RegExp('^[^\\p{L}\\d]*(?:'+WD+'[\\s,]*)?(\\d{1,2})(?:\\s*(?:-|–|—)\\s*(\\d{1,2})(?![\\d:.]))?(?=[\\s.,)–—-]|$)(?![.:]\\d)','iu'));if(m&&+m[1]>=1&&+m[1]<=31&&!/^\s*(uhr|час|ч\.)/iu.test(line.slice(m[0].length))){const a={i:0,e:m[0].length,d:+m[1],m:ctx.m,y:0};R.push([a,m[2]?{...a,d:+m[2]}:a]);D=[a]}}
   if(!R.length){const T=times(line);
     if(BD.test(line)&&!/\d/.test(line)){ctx.bd=true;continue}
+    if(opt&&opt.bday){if(/:\s*$/.test(line))continue;if(last&&!last.title&&!pend){last.title=clean(line);continue}if(pend)bad.push(pend);pend=line;continue}
     if(/:\s*$/.test(line)||/^#/.test(line)){ctx.bd=false;continue}
     if(pin){start(clean(cut(line,T)),line);if(T.length){last.t1=T[0].t;last.t2=T[1]?T[1].t:''}continue}
     if(last&&last.type!=='bday'){const tx=clean(cut(line,T));if(T.length&&last.t1&&last.d1===last.d2&&tx&&!last.lines){last=push({d1:last.d1,d2:last.d2,t1:T[0].t,t2:T[1]?T[1].t:'',title:tx},line);continue}
@@ -70,8 +71,9 @@ function parseSchedule(text,opt){
   const wm=R[0]&&(line.slice(0,R[0][0].i).match(new RegExp('('+WD+')[\\s,(]*$','iu'))||line.slice(R[0][1].e).match(new RegExp('^[\\s,(]*('+WD+')(?=[\\s,)]|$)','iu'))),wd=wm?[/^(вос|вс|неді|нд|sonn|so)/i,/^(пон|пн|mon|mo)/i,/^(вто|вів|вт|di)/i,/^(сре|ср|сер|mit|mi)/i,/^(чет|чт|don|do)/i,/^(п.?ят|пт|fr)/i,/^(суб|сб|sam|sa)/i].findIndex(r=>r.test(wm[1])):-1;
   for(const [a,b] of R){let y2=b.y||a.y||yearFor(b.m,b.d),y1=a.y||(b.y?(a.m>b.m?y2-1:y2):yearFor(a.m,a.d));if(!b.y&&(b.m<a.m||b.m===a.m&&b.d<a.d))y2=y1+1;else if(!b.y)y2=y1;
    if(!real(y1,a.m,a.d)||!real(y2,b.m,b.d)){bad.push(line);continue}const d1=iso(y1,a.m,a.d),d2=iso(y2,b.m,b.d);if(d2<d1){bad.push(line);continue}
-   push({d1,d2,t1:T[0]?T[0].t:'',t2:T[1]?T[1].t:'',title:ttl},line);last=items[items.length-1];const q=d1.split('-').map(Number);if(wd>=0&&new Date(q[0],q[1]-1,q[2]).getDay()!==wd)last.wd=true;if(alt){last.alt=alt;last.maybe=true}}
+   push({d1,d2,t1:T[0]?T[0].t:'',t2:T[1]?T[1].t:'',title:ttl},line);last=items[items.length-1];if(pend){if(last.title)bad.push(pend);else last.title=clean(pend);pend=''}const q=d1.split('-').map(Number);if(wd>=0&&new Date(q[0],q[1]-1,q[2]).getDay()!==wd)last.wd=true;if(alt){last.alt=alt;last.maybe=true}}
  }
+ if(pend)bad.push(pend);
  for(const o of items){if(o.t2&&o.d1===o.d2&&o.t2<=o.t1)o.t2='';finish(o)}
  return{items,bad}}
 if(typeof module!=='undefined')module.exports=parseSchedule;

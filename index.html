@@ -4,6 +4,8 @@
 <meta name="claude:search" content="Пробная версия приложения церкви в Бекуме: расписание богослужений, занятия недели, дни рождения, альбомы, контакты и раздел для операторов. Интерфейс на русском, украинском и немецком. Синее утреннее небо с белой часовней, вкладки внизу.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
+// тема до первой отрисовки: светлая, тёмная или как на устройстве
+window.__th=function(){var k='auto';try{k=localStorage.getItem('church-theme')||'auto'}catch(e){}var d=k==='dark'||k!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0d1a2b':'#17508f';return k};__th();
 window.__er=[];addEventListener('error',function(e){__er.push({m:String(e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0)})});addEventListener('unhandledrejection',function(e){var r=e.reason;__er.push({m:'promise: '+String(r&&(r.stack||r.message)||r).slice(0,600)})});
 addEventListener('load',function(){setTimeout(function(){if(window.__ok)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;top:0;overflow:auto;background:#fff;color:#12233a;padding:60px 20px;font:17px/1.5 system-ui,sans-serif;z-index:99';d.innerText='Приложение не открылось на этом устройстве.\n\nЗакройте его и откройте снова. Если не помогло, обновите систему телефона и отправьте этот экран администратору.\n\nЗастосунок не відкрився. Закрийте його й відкрийте знову.\n\nDie App startet auf diesem Gerät nicht. Bitte schließen und neu öffnen.\n\n'+navigator.userAgent+'\n'+__er.map(function(x){return x.m}).join('\n');document.body.appendChild(d)},6000)});
 </script>
@@ -53,6 +55,12 @@ main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 
 #home{background:var(--bg);min-height:100%}
 .w{max-width:1000px;margin:auto;padding:24px 16px 40px}
 .hero{--c:max(230px,27.5vw);position:relative;color:#fff;background:linear-gradient(#17508f 30%,#4d8dc4 74%,#ffc9a0 96%);overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(#0d1a2b 12%,#17385d 62%,#3c5f86 96%)}
+.hero .h1{fill:#ffe6c4}.hero .h2{fill:#7fa9cf}.hero .h3{fill:#3b6e9f}.hero .h4{fill:#1c4672}.hero .h5{fill:#123558}.hero .hw{fill:#fff}.hero .hs{fill:#d5e2ef}.hero .hr0{fill:#c9401c}
+:root[data-theme=dark] .hero .h1{fill:#e8eef6}:root[data-theme=dark] .hero .h2{fill:#2c5078}:root[data-theme=dark] .hero .h3{fill:#1d3d60}:root[data-theme=dark] .hero .h4{fill:#122a45}:root[data-theme=dark] .hero .h5{fill:#0b1d33}:root[data-theme=dark] .hero .hw{fill:#b9c9db}:root[data-theme=dark] .hero .hs{fill:#8ea5bf}:root[data-theme=dark] .hero .hr0{fill:#a5371b}
+.th{display:flex;margin:10px 0 4px}.th button{flex:1;padding:0 6px;text-align:center}
+.fx2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fx{border-radius:14px;padding:12px 14px;border:1.5px solid var(--line);min-width:0;overflow-wrap:anywhere}.fx small,.fx b,.fx span{display:block}.fx small{font-size:14px;color:var(--soft)}.fx.o b{color:var(--del);text-decoration:line-through}.fx.n{border-color:var(--good)}
+.rsp+.rsp{margin-top:10px}.rsp select{margin:0;min-width:0}
 .hero svg{position:absolute;left:0;bottom:-1px;width:100%;height:var(--c)}
 .hero>div{position:relative;max-width:1000px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(var(--c) + 6px)}
 .top{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:20px}
@@ -83,16 +91,16 @@ main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 
 <section id="home">
  <div class="hero">
   <svg viewBox="0 300 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-   <circle cx="545" cy="432" r="46" fill="#ffe6c4"/>
-   <path fill="#7fa9cf" d="M0 440q120-60 260-22t290-14 250 10v106H0z"/>
-   <path fill="#3b6e9f" d="M0 470q200-54 420-18t380-22v90H0z"/>
-   <path fill="#1c4672" d="M0 498q240-40 470-20t330-8v50H0z"/>
-   <g><path fill="#fff" d="M362 424l44-34 44 34v66h-88z"/><path fill="#d5e2ef" d="M362 424l44-34v100h-44z"/>
-   <path fill="#c9401c" d="M354 428l52-42 52 42-5 6-47-37-47 37z"/>
-   <path fill="#fff" d="M318 380h34v110h-34z"/><path fill="#d5e2ef" d="M318 380h13v110h-13z"/><path fill="#c9401c" d="M312 382l23-40 23 40z"/>
+   <circle cx="545" cy="432" r="46" class="h1"/>
+   <path class="h2" d="M0 440q120-60 260-22t290-14 250 10v106H0z"/>
+   <path class="h3" d="M0 470q200-54 420-18t380-22v90H0z"/>
+   <path class="h4" d="M0 498q240-40 470-20t330-8v50H0z"/>
+   <g><path class="hw" d="M362 424l44-34 44 34v66h-88z"/><path class="hs" d="M362 424l44-34v100h-44z"/>
+   <path class="hr0" d="M354 428l52-42 52 42-5 6-47-37-47 37z"/>
+   <path class="hw" d="M318 380h34v110h-34z"/><path class="hs" d="M318 380h13v110h-13z"/><path class="hr0" d="M312 382l23-40 23 40z"/>
    <path stroke="#fff" stroke-width="4" d="M335 344v-26m-8 9h16"/>
    <path fill="#ffb562" d="M396 490v-28a10 10 0 0 1 20 0v28zM330 420v-14a5 5 0 0 1 10 0v14zM374 456v-12a5 5 0 0 1 10 0v12zM428 456v-12a5 5 0 0 1 10 0v12z"/></g>
-   <path fill="#123558" d="M268 492q-22-30 0-70 22 40 0 70zM492 490q-17-24 0-56 17 32 0 56zM520 492q-13-18 0-42 13 24 0 42z"/>
+   <path class="h5" d="M268 492q-22-30 0-70 22 40 0 70zM492 490q-17-24 0-56 17 32 0 56zM520 492q-13-18 0-42 13 24 0 42z"/>
   </svg>
   <div><div class="top"><img src="logo.png" alt=""><button class="nm" id="cname" data-nm></button><a class="bell" id="bell" href="#inbox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg><i id="bellN" hidden></i></a><div class="lg" role="group" aria-label="Язык / Мова / Sprache"><button data-lang="ru" lang="ru" aria-label="Русский">RU</button><button data-lang="uk" lang="uk" aria-label="Українська">UA</button><button data-lang="de" lang="de" aria-label="Deutsch">DE</button></div></div><div id="next"></div></div>
  </div>
@@ -115,7 +123,7 @@ main:has(>#home:not([hidden])){background:linear-gradient(#17508f 50%,var(--bg) 
 .ck input{appearance:auto;width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:#c9401c}
 .ck input:checked+span{color:var(--soft);text-decoration:line-through}
 </style>
-<section id="church" hidden><div class="w"><h1 id="ch1"></h1><div class="bd" id="me" style="margin:16px 0"></div><div id="cts"></div></div></section>
+<section id="church" hidden><div class="w"><h1 id="ch1"></h1><div class="bd" id="me" style="margin:16px 0"></div><div id="thB"></div><div id="cts"></div></div></section>
 <style>
 /* Календарь строгий: чёрные цифры, воздух, один цвет. Мероприятие это точка под числом, предварительное кружок */
 #year .w{max-width:1120px;padding-top:14px}#year .w.wl{max-width:1600px}

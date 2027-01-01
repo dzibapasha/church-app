@@ -21,3 +21,6 @@
 - сообщение всем: `send_call`, право `members.tell`; срочное (`notices.urgent`) приходит и в тихое время
 - проверка перед выпуском: `python3 -m http.server 8123` и `python3 tools/check/check.py`
 - ветка `next`: готовые правки, которые ждут решения о выпуске. Сайт собирается только из `main`
+- тема: `localStorage church-theme` (auto, light, dark), `__th()` в начале index.html ставит `data-theme`; цвета для тёмной темы задаются через `[data-theme=dark]`
+- «Назад»: путь ведут `track`, `goBack`, `goR` в app.js, номер экрана лежит в `history.state.i`
+- вид мероприятия (цвет в календаре) подбирается сам: `kindOf` в parse.js

@@ -1,5 +1,7 @@
 // Разбирает обычный текст с датами на русском, украинском и немецком. Ничего не сохраняет, только возвращает список.
 // parseSchedule(текст, {today:Date, year:2027}) -> {items:[{d1,d2,t1,t2,title,note,resp,type,maybe,away,line}], bad:[строки]}
+// цвет мероприятия в календаре: по словам в названии
+const kindOf=(w,n='',f)=>/evangel|гост|євангел|евангел|gäste/i.test(w+' '+n)&&!f?'guests':/недільн\S* школ|воскресн\S* школ|(^|[^а-яіїєґ])(нш|вш)([^а-яіїєґ]|$)|sonntagsschul/i.test(w)?'school':f||/праздн|свят|рожд|різдв|weihn|ostern|ювіл|юбил|jubil|вечер[яи]|abendmahl|psalmfest|псалм/i.test(w)?'feast':/семин|семін|seminar|школ|schul|навчан/i.test(w)?'study':/супруг|подруж|сем[ье]|сім|ehe|famil/i.test(w)?'family':/молод|дит|дет|jugend|kinder|лагер|табір|camp/i.test(w)?'youth':'other';
 function parseSchedule(text,opt){
  const MON=[/^(янв|січ|jan|jän)/,/^(фев|лют|feb)/,/^(мар(т|$)|берез|mär|mar(z|$)|mrz)/,/^(апр|квіт|apr)/,/^(ма[йя]$|трав|mai$)/,/^(июн|черв|jun)/,/^(июл|лип|jul)/,/^(авг|серп|aug)/,/^(сен|верес|sep)/,/^(окт|жовт|okt|oct)/,/^(ноя|листопад|nov)/,/^(дек|груд|dez|dec)/];
  const MW=/^(январ[ья]|янв|січ(ень|ня)?|jan(uar)?|jän(ner)?|феврал[ья]|фев(р)?|лют(ий|ого)?|feb(ruar)?|марта?|мар|берез(ень|ня)|märz|mär|mrz|апрел[ья]|апр|квіт(ень|ня)?|apr(il)?|ма[йя]|трав(ень|ня)?|mai|июн[ья]|июн|черв(ень|ня)?|juni?|июл[ья]|июл|лип(ень|ня)?|juli?|августа?|авг|серп(ень|ня)?|aug(ust)?|сентябр[ья]|сент?|верес(ень|ня)?|sep(t|tember)?|октябр[ья]|окт|жовт(ень|ня)?|okt(ober)?|ноябр[ья]|нояб?|листопада?|nov(ember)?|декабр[ья]|дек|груд(ень|ня)?|dez(ember)?)$/;
@@ -45,7 +47,7 @@ function parseSchedule(text,opt){
   const ad=(d||c).match(/^(?:advent\s*(\d)|(\d)\.?\s*-?\s*(?:й|ий)?\s*(?:advent|адвент)|адвент\s*(\d))$/i),k=ad&&(ad[1]||ad[2]||ad[3]);const F=k?[0,k+'-й Адвент',k+'-й Адвент',k+'. Advent']:FEAST.find(f=>f[0].test(d)||f[0].test(c));
   if(F){t.ru=t.ru||F[1];t.uk=t.uk||F[2];t.de=k?F[3]:t.de||F[3]}
   const v=Object.keys(t);o.titles=v.length>1?t:v.length?t[v[0]]:'';o.title=t[opt&&opt.lang]||t.ru||t.uk||t.de||'';o.note=N.join('\n');
-  const w=A.join(' ')+' '+(F?F.slice(1).join(' '):'');o.kind=/evangel|гост|євангел|евангел|gäste/i.test(w+' '+o.note)&&!F?'guests':/недільн\S* школ|воскресн\S* школ|(^|[^а-яіїєґ])(нш|вш)([^а-яіїєґ]|$)|sonntagsschul/i.test(w)?'school':F||/праздн|свят|рожд|різдв|weihn|ostern|ювіл|юбил|jubil|вечер[яи]|abendmahl|psalmfest|псалм/i.test(w)?'feast':/семин|семін|seminar|школ|schul|навчан/i.test(w)?'study':/супруг|подруж|сем[ье]|сім|ehe|famil/i.test(w)?'family':/молод|дит|дет|jugend|kinder|лагер|табір|camp/i.test(w)?'youth':'other';
+  const w=A.join(' ')+' '+(F?F.slice(1).join(' '):'');o.kind=kindOf(w,o.note,F);
   if(o.type==='book'&&SVC.test(o.title)&&o.t1&&o.d1===o.d2&&o.d1)o.type='event'};
  for(const raw0 of String(text||'').replace(/\r/g,'').split('\n')){const raw=raw0.replace(/[❓❔⁉]\ufe0f?/gu,'?'),pin=PIN.test(raw),neg=NEG.test(raw);const star=/^[\s\u2060\ufe0f\u200b-\u200d]*\*\s*\d{1,3}\s*[.)]/u.test(raw);let line=raw.replace(/[\t\u00a0]+/g,' ').replace(/[\u2060\ufe0f\u200b-\u200d]|\p{Extended_Pictographic}/gu,'').trim();
   // «1)», «*3)», «4.» в начале строки это номер, а не название

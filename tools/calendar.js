@@ -1,6 +1,6 @@
 // Собирает файлы календаря для подписки: node tools/calendar.js
 const fs=require('fs'),path=require('path'),S=require('../schedule.js').filter(e=>e.kind==='s');
-const BY=['SU','MO','TU','WE','TH','FR','SA'],N={ru:'Церковь Beckum',uk:'Церква Beckum',de:'Kirche Beckum'};
+const BY=['SU','MO','TU','WE','TH','FR','SA'],N={ru:'Kirche Beckum',uk:'Kirche Beckum',de:'Kirche Beckum'};
 const esc=s=>s.replace(/([,;\\])/g,'\\$1'),stamp=(d,t)=>d.replace(/-/g,'')+'T'+t.replace(':','')+'00',later=t=>{const[h,m]=t.split(':');return String(+h+2).padStart(2,'0')+':'+m};
 const fold=l=>{let o='',n=0;for(const c of l){const b=Buffer.byteLength(c);if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b}return o};
 for(const l of['ru','uk','de']){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kirche Beckum//church-app//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+N[l],'X-WR-TIMEZONE:Europe/Berlin','REFRESH-INTERVAL;VALUE=DURATION:PT6H','X-PUBLISHED-TTL:PT6H',

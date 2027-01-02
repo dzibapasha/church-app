@@ -168,6 +168,8 @@ const EMW=[['school',/воскресн\S* школ|недільн\S* школ|so
 // к какому служению относится встреча: сначала выбранное в календаре, для еженедельных по названию
 const emOf=e=>{if(e.b||e.d1)return emb((e.b||e).ministry_id);if(e.kind==='s')return'';const s=typeof e.title==='string'?e.title:Object.values(e.title||{}).join(' '),x=EMW.find(w=>w[1].test(s));return x?emb(x[0]):''};
 document.addEventListener('touchstart',()=>{},{passive:true});
+// долгое нажатие на раздел не открывает предпросмотр и меню ссылки; у внешних ссылок меню остаётся
+document.addEventListener('contextmenu',e=>{if(matchMedia('(pointer:coarse)').matches&&e.target.closest&&e.target.closest('a[href^="#"],button,summary'))e.preventDefault()});
 const calUrl=()=>'webcal://'+location.host+location.pathname.replace(/[^/]*$/,'')+'calendar-'+lang+'.ics';
 const planAt=x=>{const [y,m,d]=x.date.split('-').map(Number),[h,i]=x.time.split(':').map(Number);return new Date(y,m-1,d,h,i)};
 // ---------- Служения, «Моё служение», ссылки на собрания ----------

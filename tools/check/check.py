@@ -19,5 +19,6 @@ with P() as p:
                 for h in('home','events','people','photos','church','year','dates','paste','mins','min-sound','kids','pray','inbox','call','users','names','probs','team','about','datenschutz'):
                     g.evaluate(f"location.hash='{h}'");W(180);x=g.evaluate("[document.getElementById('main').scrollWidth-innerWidth,/undefined|NaN|\\[object|=>/.test(document.body.innerText)]")
                     if x[0]>0 or x[1]:bad.append(f'{who} {l} {w} {h}: {x}')
+    if g.evaluate("(async()=>{const s=await(await fetch('app.js')).text(),m=s.match(/const WN=\\[\\s*\\['([\\d.]+)'/);return !m||m[1]!==document.getElementById('ver').textContent})()"):bad.append('в «Что нового» нет текущей версии')
     b.close()
 print('\n'.join(bad) or 'всё в порядке');raise SystemExit(bool(bad))
